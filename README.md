@@ -35,7 +35,7 @@ comparable quantity.
 
 | Feature | Description |
 |---|---|
-| 🧩 **the subset of libero-recover will released in 12/25!!!!!!!!!**
+| **[LIBERO-Recovery-300](#libero-recovery-300)** | 300 curated scenes from the full library, 75 per recovery level. Run them with `--curated_300`. |
 | 🧩 **4,803 real failure scenes** | Covering all five suites (`libero_spatial` / `object` / `goal` / `10` / `90`), dumped from real rollouts of two 4-in-1 policies |
 | 📐 **Four-level recovery taxonomy** | **L1** Action Retry → **L2** Action Adaptation → **L3** Object State Recovery → **L4** Environmental Recovery, with increasing intervention cost |
 | 🎯 **Reproducible protocol** | Fresh ±2 cm object perturbation on every rollout; half start gripper-closed; scene sampling, perturbations and retries are all driven by `--seed` |
@@ -95,6 +95,55 @@ conda activate starvla && python -c "import flash_attn, transformers; print('ser
 
 ## 2. Data download
 
+### LIBERO-Recovery-300
+
+The [curated index](benchmark_failure/index/selection_300.jsonl) selects **75 scenes from each
+of L1, L2, L3 and L4** across the five LIBERO suites. It preserves the full library's
+`scene_id`, `source`, `bddl_file` and `sim_state_file`. Paths are relative to the repository root.
+The 4,803-scene index and the separate 880-scene collection stay in place.
+
+From the repository root, use the commands below to inspect or prepare the selection.
+The first command works with a fresh Git checkout. If you already have the full
+library under `benchmark_failure/scenes/`, skip the download.
+
+```bash
+python benchmark_failure/curated_300.py --list
+python benchmark_failure/curated_300.py --download  # only missing BDDL and NPY files
+runner=examples/LIBERO/eval_files/eval_libero_custom_scene.sh
+bash "$runner" --curated_300 --check               # verify files without a model
+```
+
+With the environments and checkpoint configured as described in sections 1, 4 and 5,
+choose one of these runs.
+
+```bash
+bash "$runner" --curated_300                              # all 300
+bash "$runner" --curated_300 --level L4                   # 75 scenes
+bash "$runner" --curated_300 --level L4 --suite libero_10 # 15 scenes
+```
+
+The launcher reads the index directly. No subset directory or symlinks are needed.
+Use `--num_scenes N` for a seeded sample after filtering. The download command
+also accepts `--level` and `--suite` for partial installs. A full check verifies a
+SHA-256 digest of all 600 files. Missing files stop the run before the model starts.
+
+Each environment starts from the original LIBERO task to preserve its joint order.
+After reset, the client restores fixed objects from the snapshot BDDL and loads
+the recorded MuJoCo state. The original injected L4 states are preserved, including
+any initial object overlaps. Indexed runs apply XY noise after the state's time
+field and use the observation after gripper settling. To start directly from the saved state,
+set `--obj_noise_xy 0 --gripper_settle_steps 0`.
+
+By default, indexed results go under `$LIBERO_HOME/eval_result/custom_scene/curated_300/`,
+with an extra directory for each filter. The episode manifest and scene summary
+include `scene_id`, `level` and `source`. The summary also reports per-level success rates.
+
+The index is a selection from [ataier/LIBERO_Recovery_FailureScenes](https://www.modelscope.cn/datasets/ataier/LIBERO_Recovery_FailureScenes)
+under [Apache 2.0](benchmark_failure/index/LICENSE-300.txt). It combines the selected
+annotations with repository-relative paths and short model names.
+
+### Full library and companion datasets
+
 ```bash
 pip install -U modelscope
 ```
@@ -125,7 +174,8 @@ $STARVLA/benchmark_failure/
 │   ├── episodes/<suite>/…      # per-episode fail-step annotations
 │   └── scenes/<suite>/…        # per-scene level annotations
 ├── index/
-│   ├── selection.jsonl         # master index, 4,803 rows (all annotation fields)
+│   ├── selection.jsonl         # master index, 4,803 rows
+│   ├── selection_300.jsonl     # curated 300, tracked in Git
 │   ├── selection_l4.jsonl      # constructed-L4 subset (465)
 │   ├── injection_provenance.jsonl
 │   └── scenes_index.jsonl      # full dump inventory (26,710)
@@ -139,7 +189,8 @@ $STARVLA/assets/scenes/         # from LIBERO_Recovery_Assets
 
 ### 3.1 Choose scenes
 
-The client globs `*.bddl` **recursively** under `--scene_dir` and pairs each with
+Use [`--curated_300`](#libero-recovery-300) to select the indexed collection.
+For directory runs, the client globs `*.bddl` **recursively** under `--scene_dir` and pairs each with
 its sibling `<stem>_sim_state.npy` (missing `.npy` → scene skipped with a
 warning). Any folder of such pairs works.
 
@@ -147,14 +198,14 @@ warning). Any folder of such pairs works.
 # one suite of the recovery library (includes its L4 scenes)
 --scene_dir "$STARVLA/benchmark_failure/scenes/libero_spatial"
 
-# curated library (launcher default)
+# separate 880-scene library (launcher default)
 --scene_dir "$STARVLA/assets/scenes/selected_bddl_scenes_spatial"
 ```
 
 ### 3.2 One recovery level only
 
-The client reads folders, not indices — materialize a suite × level subset as a
-symlink tree first:
+For the curated 300, use `--curated_300 --level L4` directly. For a level from
+the full 4,803-scene library, create a symlink tree from the full annotations.
 
 ```bash
 python benchmark_failure/make_level_subset.py \
@@ -165,7 +216,7 @@ bash examples/LIBERO/eval_files/eval_libero_custom_scene.sh \
   --scene_dir "$STARVLA/benchmark_failure/subsets/libero_90_L4"
 ```
 
-`--suite` / `--level` accept comma lists (`--level L1,L2`) or `any`.
+`make_level_subset.py` accepts comma lists for `--suite` / `--level` (`--level L1,L2`) or `any`.
 
 ### 3.3 Full command
 
@@ -197,13 +248,16 @@ bash examples/LIBERO/eval_files/eval_libero_custom_scene.sh [flags]
 | Flag | Default | Meaning |
 |---|---|---|
 | `--algorithms` | `all` | `all`, or comma-separated subset of `CHECKPOINTS_PATH` keys |
+| `--curated_300` | off | Select the curated index. Mutually exclusive with `--scene_dir` |
+| `--level`, `--suite` | all | Filter the curated index by one level and/or one suite |
+| `--check` | off | Verify the selected files for `--curated_300` and exit |
 | `--scene_dir` | launcher's `SCENE_DIR` | Root folder globbed recursively for `*.bddl` |
 | `--gpus` | `0,1` | GPU ids; servers assigned round-robin |
 | `--base_port` | `9885` | First server port; auto-bumped if occupied |
 | `--seed` | `7` | Master seed — scene sampling + perturbations |
 | `--retry_times` | `3` | Retries per eval job on non-zero exit |
 | `--num_steps_wait` | `0` | Extra dummy steps before policy control |
-| `--num_scenes` | `30` | Scenes sampled (seeded); `0` = all |
+| `--num_scenes` | `30` for directories, `0` for the curated 300 | Scenes sampled (seeded); `0` = all |
 | `--num_close_trials` | `5` | Rollouts per scene, gripper starts closed |
 | `--num_open_trials` | `5` | Rollouts per scene, gripper starts open |
 | `--obj_noise_xy` | `0.02` | Max xy perturbation per free-joint object (m) |
@@ -247,6 +301,7 @@ Edit the **User-configurable parameters** block at the top of
 | `SCENE_DIR` | default scene library (overridable per run via `--scene_dir`) |
 | `LOG_PATH` | output root |
 | `GPUS_CSV`, `BASE_PORT` | GPUs to use, first server port |
+| `CHECKPOINT_PATH` | optional environment override for `our_refined_model` |
 | `CHECKPOINTS_PATH` | model name → checkpoint path (§5) |
 
 ## 5. Registering models
@@ -324,7 +379,7 @@ obstruction physically contacts the task object and survives a replay of the
 exact eval load path (11 rejected → `l4i_dropped.txt`).
 
 **Annotation fields** (`annotations/scenes/<suite>/<scene_id>.json`, same fields
-in each `selection.jsonl` row):
+in each `selection_300.jsonl` row for the curated set):
 
 ```jsonc
 {

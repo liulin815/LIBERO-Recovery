@@ -13,7 +13,9 @@ LIBERO/libero.egg-info/
 
 # LIBERO_Recovery_FailureScenes -> benchmark_failure/
 benchmark_failure/annotations/
-benchmark_failure/index/
+benchmark_failure/index/*
+!benchmark_failure/index/selection_300.jsonl
+!benchmark_failure/index/LICENSE-300.txt
 benchmark_failure/scenes/
 benchmark_failure/subsets/
 benchmark_failure/dataset_infos.json

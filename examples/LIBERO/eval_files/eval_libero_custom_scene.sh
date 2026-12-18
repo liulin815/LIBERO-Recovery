@@ -23,23 +23,22 @@ export TOKENIZERS_PARALLELISM=false
 ###################################
 # User-configurable parameters
 ###################################
-CONDA_SH="/H20_vepfs/liulin/miniconda3/etc/profile.d/conda.sh"
-SERVER_ENV="starvla"
-CLIENT_ENV="libero"
-source "${CONDA_SH}"
+CONDA_SH="${CONDA_SH:-${HOME}/miniconda3/etc/profile.d/conda.sh}"
+SERVER_ENV="${SERVER_ENV:-starvla}"
+CLIENT_ENV="${CLIENT_ENV:-libero}"
 
-STARVLA_PATH="/H20_vepfs/liulin/starVLA"
-LIBERO_HOME="/H20_vepfs/liulin/starVLA/LIBERO"
+STARVLA_PATH="${STARVLA_PATH:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
+LIBERO_HOME="${LIBERO_HOME:-${STARVLA_PATH}/LIBERO}"
 
-SCENE_DIR="/H20_vepfs/liulin/starVLA/assets/scenes/selected_bddl_scenes_spatial"
-LOG_PATH="/H20_vepfs/liulin/starVLA/LIBERO/eval_result/custom_scene"
+SCENE_DIR="${STARVLA_PATH}/assets/scenes/selected_bddl_scenes_spatial"
+LOG_PATH="${LIBERO_HOME}/eval_result/custom_scene"
 GPUS_CSV="0,1"
 SERVER_WORKS_PER_MODEL=2
 BASE_PORT=9885          # independent of the other launchers (9883/9884)
 SEED=7
 RETRY_TIMES=3
 NUM_STEPS_WAIT=0
-NUM_SCENES=30            # randomly sample this many scenes per run (<=0 = use all)
+NUM_SCENES=""            # default: 30 in directory mode, all in curated mode
 NUM_CLOSE_TRIALS=5
 NUM_OPEN_TRIALS=5
 OBJ_NOISE_XY=0.02
@@ -55,7 +54,7 @@ declare -A CHECKPOINTS_PATH=(
   #["Qwen3-VL-OFT-LIBERO-4in1"]="/H20_vepfs/liulin/starVLA/VLA_models/Qwen3-VL-OFT-LIBERO-4in1/checkpoints/steps_50000_pytorch_model.pt"
   #["WM4A-Wan2d2-OFT-LIBERO-4in1"]="/H20_vepfs/liulin/starVLA/VLA_models/WM4A-Wan2d2-OFT-LIBERO-4in1/checkpoints/steps_60000_pytorch_model.pt"
   #["WM4A-CosmoPredict-GR00T-LIBERO-4in1"]="/H20_vepfs/liulin/starVLA/VLA_models/WM4A-CosmoPredict-GR00T-LIBERO-4in1/checkpoints/steps_50000_pytorch_model.pt"
-  ["our_refined_model"]="/H20_vepfs/liulin/starVLA/results_custom/Checkpoints/qwen3oft_baseline_mixtraining/checkpoints/steps_50000_pytorch_model.pt"
+  ["our_refined_model"]="${CHECKPOINT_PATH:-${STARVLA_PATH}/results_custom/Checkpoints/qwen3oft_baseline_mixtraining/checkpoints/steps_50000_pytorch_model.pt}"
 )
 
 ###################################
@@ -74,13 +73,13 @@ usage() {
 Usage:
   bash $(basename "$0") \\
     [--algorithms all|a1,a2,...] \\
-    [--scene_dir /path/to/scenes] \\
+    [--scene_dir /path/to/scenes | --curated_300 [--level L1|L2|L3|L4] [--suite SUITE] [--check]] \\
     [--gpus 0,1] \\
     [--base_port 9885] \\
     [--seed 7] \\
     [--retry_times 3] \\
     [--num_steps_wait 0] \\
-    [--num_scenes 30] \\
+    [--num_scenes N] \\
     [--num_close_trials 5] \\
     [--num_open_trials 5] \\
     [--obj_noise_xy 0.02] \\
@@ -90,6 +89,9 @@ Usage:
     [--server_ready_timeout_seconds 1800] \\
     [--eval_timeout_seconds 0] \\
     [--log_path ${LOG_PATH}]
+
+Directory runs sample 30 scenes by default. --curated_300 uses all matching scenes.
+Add --check to verify the selection without starting a model.
 EOF
 }
 
@@ -100,10 +102,20 @@ split_csv() {
 }
 
 ALGOS_ARG="all"
+CURATED=0
+CHECK_ONLY=0
+CUSTOM_DIR=0
+CUSTOM_LOG=0
+LEVEL=""
+SUITE=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --algorithms) ALGOS_ARG="$2"; shift 2 ;;
-    --scene_dir) SCENE_DIR="$2"; shift 2 ;;
+    --scene_dir) CUSTOM_DIR=1; SCENE_DIR="$2"; shift 2 ;;
+    --curated_300) CURATED=1; shift ;;
+    --level) LEVEL="$2"; shift 2 ;;
+    --suite) SUITE="$2"; shift 2 ;;
+    --check) CHECK_ONLY=1; shift ;;
     --gpus) GPUS_CSV="$2"; shift 2 ;;
     --base_port) BASE_PORT="$2"; shift 2 ;;
     --seed) SEED="$2"; shift 2 ;;
@@ -118,11 +130,43 @@ while [[ $# -gt 0 ]]; do
     --server_warmup_seconds) SERVER_WARMUP_SECONDS="$2"; shift 2 ;;
     --server_ready_timeout_seconds) SERVER_READY_TIMEOUT_SECONDS="$2"; shift 2 ;;
     --eval_timeout_seconds) EVAL_TIMEOUT_SECONDS="$2"; shift 2 ;;
-    --log_path) LOG_PATH="$2"; shift 2 ;;
+    --log_path) CUSTOM_LOG=1; LOG_PATH="$2"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
     *) echo -e "${C_RED}[ERROR] Unknown arg: $1${C_RESET}"; usage; exit 1 ;;
   esac
 done
+
+if (( CURATED )); then
+  (( ! CUSTOM_DIR )) || { echo "Choose either --scene_dir or --curated_300" >&2; exit 1; }
+  SCENE_DIR="${STARVLA_PATH}/benchmark_failure/scenes"
+  NUM_SCENES="${NUM_SCENES:-0}"
+  SCENE_ARGS=(--args.curated-300)
+  FILTERS=()
+  if [[ -n "${LEVEL}" ]]; then
+    SCENE_ARGS+=(--args.level "${LEVEL}")
+    FILTERS+=(--level "${LEVEL}")
+  fi
+  if [[ -n "${SUITE}" ]]; then
+    SCENE_ARGS+=(--args.suite "${SUITE}")
+    FILTERS+=(--suite "${SUITE}")
+  fi
+  python3 "${STARVLA_PATH}/benchmark_failure/curated_300.py" "${FILTERS[@]}"
+  if (( CHECK_ONLY )); then exit 0; fi
+  if (( ! CUSTOM_LOG )); then
+    LOG_PATH="${LOG_PATH}/curated_300${LEVEL:+/${LEVEL}}${SUITE:+/${SUITE}}"
+  fi
+else
+  if [[ -n "${LEVEL}${SUITE}" || ${CHECK_ONLY} -eq 1 ]]; then
+    echo "--level, --suite and --check require --curated_300" >&2
+    exit 1
+  fi
+  NUM_SCENES="${NUM_SCENES:-30}"
+  SCENE_ARGS=(--args.scene-dir "${SCENE_DIR}")
+  [[ -d "${SCENE_DIR}" ]] || { echo -e "${C_RED}[ERROR] scene_dir does not exist: ${SCENE_DIR}${C_RESET}"; exit 1; }
+fi
+
+if [[ -f "${CONDA_SH}" ]]; then source "${CONDA_SH}"; fi
+command -v conda >/dev/null || { echo "Set CONDA_SH or add conda to PATH" >&2; exit 1; }
 
 HAS_TIMEOUT=0
 if command -v timeout >/dev/null 2>&1; then
@@ -133,7 +177,6 @@ split_csv "${GPUS_CSV}" GPUS
 NUM_GPUS=${#GPUS[@]}
 [[ ${NUM_GPUS} -gt 0 ]] || { echo -e "${C_RED}[ERROR] No GPU selected${C_RESET}"; exit 1; }
 [[ ${SERVER_WORKS_PER_MODEL} -gt 0 ]] || { echo -e "${C_RED}[ERROR] server_works_per_model must be > 0${C_RESET}"; exit 1; }
-[[ -d "${SCENE_DIR}" ]] || { echo -e "${C_RED}[ERROR] scene_dir does not exist: ${SCENE_DIR}${C_RESET}"; exit 1; }
 
 SELECTED_ALGOS=()
 if [[ "${ALGOS_ARG}" == "all" ]]; then
@@ -155,7 +198,7 @@ TOTAL_JOBS=${#SELECTED_ALGOS[@]}
 TOTAL_SERVERS=$(( ${#SELECTED_ALGOS[@]} * SERVER_WORKS_PER_MODEL ))
 
 export LIBERO_HOME="${LIBERO_HOME}"
-export LIBERO_CONFIG_PATH="${LIBERO_HOME}/libero"
+export LIBERO_CONFIG_PATH="${LIBERO_CONFIG_PATH:-${LIBERO_HOME}/libero}"
 export MUJOCO_GL=egl
 export PYOPENGL_PLATFORM=egl
 export PYTHONPATH="${LIBERO_HOME}:${STARVLA_PATH}:${PYTHONPATH:-}"
@@ -348,7 +391,7 @@ run_one_eval() {
               --args.pretrained-path "${ckpt}" \
               --args.host "127.0.0.1" \
               --args.port "${port}" \
-              --args.scene-dir "${SCENE_DIR}" \
+              "${SCENE_ARGS[@]}" \
               --args.video-out-path "${out_dir}" \
               --args.seed "${SEED}" \
               --args.num-steps-wait "${NUM_STEPS_WAIT}" \
@@ -366,7 +409,7 @@ run_one_eval() {
             --args.pretrained-path "${ckpt}" \
             --args.host "127.0.0.1" \
             --args.port "${port}" \
-            --args.scene-dir "${SCENE_DIR}" \
+            "${SCENE_ARGS[@]}" \
             --args.video-out-path "${out_dir}" \
             --args.seed "${SEED}" \
             --args.num-steps-wait "${NUM_STEPS_WAIT}" \

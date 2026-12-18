@@ -33,6 +33,7 @@ from libero.libero.envs import OffScreenRenderEnv
 from robosuite.utils.errors import RandomizationError
 
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
+from benchmark_failure import curated_300
 from examples.LIBERO.eval_files.model2libero_interface import ModelClient
 
 LIBERO_DUMMY_ACTION = [0.0] * 6 + [-1.0]
@@ -123,7 +124,7 @@ def perturb_object_xy(flat_state: np.ndarray, obj_xy_adrs, noise_xy: float, rng:
     return s, deltas
 
 
-def settle_gripper_to(env, close: bool, num_steps: int) -> None:
+def settle_gripper_to(env, close: bool, num_steps: int):
     """Drive the gripper to a fully-closed (``close=True``) or fully-open state by
     stepping the env with a zero arm-delta action.
 
@@ -135,8 +136,10 @@ def settle_gripper_to(env, close: bool, num_steps: int) -> None:
     """
     grip_cmd = 1.0 if close else -1.0
     action = [0.0] * 6 + [float(grip_cmd)]
+    obs = None
     for _ in range(int(num_steps)):
-        env.step(action)
+        obs, _, _, _ = env.step(action)
+    return obs
 
 
 def reset_controller_goal_to_current(env) -> None:
@@ -216,14 +219,18 @@ class Args:
     # Directory searched (recursively) for *.bddl scenes. Each bddl is paired with
     # its sibling ``<stem>_sim_state.npy``. May point at a whole suite folder or a
     # single task/episode folder.
-    scene_dir: str = "/H20_vepfs/liulin/starVLA/assets/scenes/selected_bddl_scenes_goal"
+    scene_dir: str = ""
+    # Opt into the published selection. Filters apply before seeded sampling.
+    curated_300: bool = False
+    level: str = ""
+    suite: str = ""
 
     num_steps_wait: int = 0  # extra dummy steps at the start of each rollout (object settling)
 
     # ---- Custom-scene protocol ---------------------------------------------------
     # If > 0, randomly sample this many scenes from scene_dir (seeded, reproducible).
     # <= 0 means: evaluate ALL discovered scenes.
-    num_scenes: int = 30
+    num_scenes: int | None = None  # all indexed scenes, or 30 in directory mode
     num_close_trials: int = 5  # rollouts starting with the gripper CLOSED
     num_open_trials: int = 5   # rollouts starting with the gripper OPEN
     obj_noise_xy: float = 0.02  # max xy perturbation per object, in metres
@@ -250,23 +257,35 @@ def eval_libero_custom_scene(args: Args) -> None:
     rng = np.random.RandomState(args.seed)
     np.random.seed(args.seed)
 
-    bddl_files = sorted(glob.glob(os.path.join(args.scene_dir, "**", "*.bddl"), recursive=True))
-    # Also support a flat scene_dir that directly contains *.bddl
-    bddl_files = sorted(set(bddl_files + sorted(glob.glob(os.path.join(args.scene_dir, "*.bddl")))))
+    indexed = {}
+    if args.curated_300:
+        if args.scene_dir:
+            raise ValueError("Choose either --args.curated-300 or --args.scene-dir")
+        rows = curated_300.read_selection(args.level, args.suite)
+        curated_300.check_files(rows)
+        indexed = {str(curated_300.ROOT / row["bddl_file"]): row for row in rows}
+        bddl_files = list(indexed)
+        scene_dir = str(curated_300.ROOT / "benchmark_failure/scenes")
+    else:
+        if args.level or args.suite:
+            raise ValueError("Level and suite filters require --args.curated-300")
+        scene_dir = args.scene_dir or str(curated_300.ROOT / "assets/scenes/selected_bddl_scenes_goal")
+        bddl_files = sorted(glob.glob(os.path.join(scene_dir, "**", "*.bddl"), recursive=True))
+    num_scenes = args.num_scenes if args.num_scenes is not None else (0 if indexed else 30)
     if not bddl_files:
-        logging.error(f"No .bddl files found under {args.scene_dir}")
+        logging.error(f"No .bddl files found under {scene_dir}")
         return
 
     num_discovered = len(bddl_files)
-    if args.num_scenes is not None and args.num_scenes > 0 and num_discovered > args.num_scenes:
+    if 0 < num_scenes < num_discovered:
         # Seeded sampling so the scene subset is reproducible across runs with the
         # same seed. A dedicated RNG is used so this does not perturb the
         # per-trial perturbation RNG sequence below.
         sample_rng = np.random.RandomState(args.seed)
-        chosen = sorted(sample_rng.choice(num_discovered, size=args.num_scenes, replace=False).tolist())
+        chosen = sorted(sample_rng.choice(num_discovered, size=num_scenes, replace=False).tolist())
         bddl_files = [bddl_files[i] for i in chosen]
         logging.info(
-            f"Sampled {args.num_scenes} of {num_discovered} discovered scenes "
+            f"Sampled {num_scenes} of {num_discovered} discovered scenes "
             f"(seed={args.seed}); the rest are skipped."
         )
     else:
@@ -299,19 +318,22 @@ def eval_libero_custom_scene(args: Args) -> None:
     per_scene_results = []  # for the summary file
 
     for scene_idx, bddl_path in enumerate(tqdm.tqdm(bddl_files, desc="Scenarios")):
-        stem = bddl_path[: -len(".bddl")]
-        npy_path = stem + "_sim_state.npy"
-        tag = scene_tag_from_path(bddl_path, args.scene_dir)
+        row = indexed.get(bddl_path)
+        metadata = {k: row[k] for k in ("scene_id", "level", "source")} if row else {}
+        tag = row["scene_id"] if row else scene_tag_from_path(bddl_path, scene_dir)
+        npy_path = curated_300.ROOT / row["sim_state_file"] if row else bddl_path[:-5] + "_sim_state.npy"
 
         if not os.path.isfile(npy_path):
+            if row:
+                raise FileNotFoundError(npy_path)
             logging.warning(f"Missing sim state for {bddl_path}, skipping")
             continue
 
         task_description = _parse_language_from_bddl(bddl_path)
-        base_init_state = np.load(npy_path)
+        base_init_state = np.load(npy_path, allow_pickle=False)
 
         env_args = {
-            "bddl_file_name": bddl_path,
+            "bddl_file_name": str(curated_300.task_bddl(row)) if row else bddl_path,
             "camera_heights": LIBERO_ENV_RESOLUTION,
             "camera_widths": LIBERO_ENV_RESOLUTION,
         }
@@ -319,6 +341,8 @@ def eval_libero_custom_scene(args: Args) -> None:
             env_args, tag, args.seed + 1_000_001 * (scene_idx + 1), args.placement_max_attempts
         )
         if env is None:
+            if row:
+                raise RuntimeError(f"Could not initialize curated scene {tag}")
             logging.error(
                 f"[{tag}] could not place objects after {args.placement_max_attempts} attempts; "
                 f"skipping scene."
@@ -327,6 +351,12 @@ def eval_libero_custom_scene(args: Args) -> None:
         env.seed(args.seed)
 
         obj_xy_adrs = build_object_xy_qpos_adrs(env)
+        if row:
+            if base_init_state.shape != env.get_sim_state().shape or not np.isfinite(base_init_state).all():
+                env.close()
+                raise ValueError(f"Invalid recorded state for {tag}")
+            # Indexed MuJoCo states prefix qpos with time. Preserve legacy directory runs.
+            obj_xy_adrs = [(name, x + 1, y + 1) for name, x, y in obj_xy_adrs]
         logging.info(
             f"\nScenario: {tag} | Task: {task_description} | "
             f"perturbable objects: {[n for n, _, _ in obj_xy_adrs]} | trials: {trials_per_scene} "
@@ -347,6 +377,9 @@ def eval_libero_custom_scene(args: Args) -> None:
                 args.seed + 1_000_001 * (scene_idx + 1) + 10_001 * (trial_idx + 1),
                 args.placement_max_attempts,
             ):
+                if row:
+                    env.close()
+                    raise RuntimeError(f"Could not reset curated scene {tag} at trial {trial_idx}")
                 logging.error(
                     f"[{tag}] trial{trial_idx}({grip_label}) could not reset env after "
                     f"{args.placement_max_attempts} attempts; skipping trial."
@@ -354,6 +387,8 @@ def eval_libero_custom_scene(args: Args) -> None:
                 continue
 
             # Fresh in-memory copy -> perturb objects. On-disk npy is untouched.
+            if row:
+                curated_300.restore_fixtures(env.env, pathlib.Path(bddl_path))
             perturbed_state, obj_deltas = perturb_object_xy(
                 base_init_state, obj_xy_adrs, args.obj_noise_xy, rng
             )
@@ -361,7 +396,9 @@ def eval_libero_custom_scene(args: Args) -> None:
             reset_controller_goal_to_current(env)
 
             # Drive the gripper to the requested initial state (not recorded).
-            settle_gripper_to(env, close=grip_close, num_steps=args.gripper_settle_steps)
+            settled = settle_gripper_to(env, close=grip_close, num_steps=args.gripper_settle_steps)
+            if row and settled is not None:
+                obs = settled
 
             t = 0
             replay_images = []
@@ -499,6 +536,7 @@ def eval_libero_custom_scene(args: Args) -> None:
                     first_gripper_change_step=np.array(first_gripper_change_step if first_gripper_change_step is not None else -1),
                 )
                 manifest_entry = {
+                    **metadata,
                     "episode_index": global_episode_idx,
                     "task": task_description,
                     "scene": tag,
@@ -531,7 +569,7 @@ def eval_libero_custom_scene(args: Args) -> None:
                 f"open {('nan' if math.isnan(open_rate) else f'{open_rate:.4f}')})"
             )
             per_scene_results.append(
-                {"scene": tag, "task": task_description, "episodes": scene_episodes,
+                {**metadata, "scene": tag, "task": task_description, "episodes": scene_episodes,
                  "successes": scene_successes, "rate": scene_rate,
                  "close_episodes": scene_close_episodes, "close_successes": scene_close_successes,
                  "open_episodes": scene_open_episodes, "open_successes": scene_open_successes}
@@ -549,8 +587,8 @@ def eval_libero_custom_scene(args: Args) -> None:
     close_overall = (total_close_successes / total_close_episodes) if total_close_episodes else float("nan")
     open_overall = (total_open_successes / total_open_episodes) if total_open_episodes else float("nan")
     summary = {
-        "scene_dir": args.scene_dir,
-        "num_scenes_requested": args.num_scenes,
+        "scene_dir": scene_dir,
+        "num_scenes_requested": num_scenes,
         "num_discovered": num_discovered,
         "num_evaluated": len(per_scene_results),
         "trials_per_scene": trials_per_scene,
@@ -568,6 +606,21 @@ def eval_libero_custom_scene(args: Args) -> None:
         "open_rate": open_overall,
         "scenes": per_scene_results,
     }
+    if indexed:
+        summary["selection"] = curated_300.INDEX.name
+        summary["seed"] = args.seed
+        summary["gripper_settle_steps"] = args.gripper_settle_steps
+        summary["num_steps_wait"] = args.num_steps_wait
+        summary["per_level"] = {}
+        for level in curated_300.LEVELS:
+            results = [r for r in per_scene_results if r["level"] == level]
+            if results:
+                episodes = sum(r["episodes"] for r in results)
+                successes = sum(r["successes"] for r in results)
+                summary["per_level"][level] = {
+                    "scenes": len(results), "episodes": episodes,
+                    "successes": successes, "rate": successes / episodes,
+                }
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     logging.info(f"Scene summary written to {summary_path}")
 
