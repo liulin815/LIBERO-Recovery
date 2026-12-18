@@ -22,10 +22,8 @@ suites, plus a reproducible single-script evaluation protocol.
 
 </div>
 
-> **[LIBERO-Recovery-300](LIBERO-Recovery-300/)** is included in this repository.
-> It contains 75 scenes per recovery level with the original FailureScenes IDs.
-> See [the full data downloads](#2-data-download) for the complete benchmark,
-> the earlier Assets collection and the rollout data.
+> **📦 Data release**: all scenes, annotations and rollouts are now available on
+> ModelScope (see [§2 Data download](#2-data-download)).
 
 LIBERO-Recovery asks not *whether* a policy can complete a task, but **how little
 intervention is needed to get it back on track after a failure**. We dump failures
@@ -37,7 +35,7 @@ comparable quantity.
 
 | Feature | Description |
 |---|---|
-| **[LIBERO-Recovery-300](LIBERO-Recovery-300/)** | 300 selected scenes across 91 tasks and 287 episodes. [Browse by suite](LIBERO-Recovery-300/benchmark_failure/scenes/) |
+| 🧩 **the subset of libero-recover will released in 12/25!!!!!!!!!**
 | 🧩 **4,803 real failure scenes** | Covering all five suites (`libero_spatial` / `object` / `goal` / `10` / `90`), dumped from real rollouts of two 4-in-1 policies |
 | 📐 **Four-level recovery taxonomy** | **L1** Action Retry → **L2** Action Adaptation → **L3** Object State Recovery → **L4** Environmental Recovery, with increasing intervention cost |
 | 🎯 **Reproducible protocol** | Fresh ±2 cm object perturbation on every rollout; half start gripper-closed; scene sampling, perturbations and retries are all driven by `--seed` |
@@ -97,45 +95,6 @@ conda activate starvla && python -c "import flash_attn, transformers; print('ser
 
 ## 2. Data download
 
-### LIBERO-Recovery-300
-
-[Subset overview](LIBERO-Recovery-300/) |
-[Selection index](LIBERO-Recovery-300/benchmark_failure/index/selection.jsonl) |
-[Scene files](LIBERO-Recovery-300/benchmark_failure/scenes/) |
-[Annotations](LIBERO-Recovery-300/benchmark_failure/annotations/)
-
-This checkout includes 300 snapshots from the full 4,803-scene library,
-with 75 scenes at each level. The scene IDs, suites, task names, episode
-identifiers, snapshot steps and recovery levels match the original release.
-The 75 injected L4 states preserve their original contacts and possible
-object overlaps.
-
-**Resolve the paths in the subset index from `LIBERO-Recovery-300/`.**
-For example, join that directory with a row's `bddl_file` and
-`sim_state_file`. This keeps paths identical to the full dataset and
-the two collections separate. Read `level` from the index for L1-L4 labels.
-The directory under `scenes/` identifies the suite.
-
-After [environment setup](#1-environment-setup) and
-[launcher configuration](#4-configure-the-launcher), run from the repository root.
-
-```bash
-SCENES="$PWD/LIBERO-Recovery-300/benchmark_failure/scenes"
-bash examples/LIBERO/eval_files/eval_libero_custom_scene.sh \
-  --scene_dir "$SCENES" --num_scenes 0
-```
-
-For a single suite, use a directory such as `"$SCENES/libero_spatial"`.
-Keep `--num_scenes 0` to evaluate all scenes in that directory.
-
-**Loader compatibility.** In 63 scenes, several declarations share an
-object type. If your [BDDL parser](LIBERO/libero/libero/envs/bddl_utils.py)
-uses `objects[group.pop(0)] = object_list`, replace that line locally with
-`objects.setdefault(group.pop(0), []).extend(object_list)` to preserve all
-instances when restoring the simulator state.
-
-### Full library and companion datasets
-
 ```bash
 pip install -U modelscope
 ```
@@ -143,7 +102,7 @@ pip install -U modelscope
 | Dataset (org `ataier`) | Contents | Download to | Needed for |
 |---|---|---|---|
 | [`LIBERO_Recovery_FailureScenes`](https://www.modelscope.cn/datasets/ataier/LIBERO_Recovery_FailureScenes) | 4,803 scenes (bddl+npy), annotations, indices | `$STARVLA/benchmark_failure/` | ✅ running the benchmark |
-| [`LIBERO_Recovery_Assets`](https://www.modelscope.cn/datasets/ataier/LIBERO_Recovery_Assets) | Earlier 880-scene collection (launcher default) | `$STARVLA/assets/scenes/` | optional |
+| [`LIBERO_Recovery_Assets`](https://www.modelscope.cn/datasets/ataier/LIBERO_Recovery_Assets) | 880 curated scenes (launcher default) | `$STARVLA/assets/scenes/` | optional |
 | [`LIBERO_Recovery_Expert`](https://www.modelscope.cn/datasets/ataier/LIBERO_Recovery_Expert) | expert demos, LeRobot format | `$STARVLA/datasets/` | training only |
 | [`LIBERO_10_LL`](https://www.modelscope.cn/datasets/ataier/LIBERO_10_LL) | pre-failure history episodes | `$STARVLA/datasets/` | training only |
 | [`LIBERO_Recovery_Rollouts`](https://www.modelscope.cn/datasets/ataier/LIBERO_Recovery_Rollouts) | 1,446 raw `.npz` rollouts, 80 GB | `$STARVLA/` | reproducibility only |
@@ -185,13 +144,10 @@ its sibling `<stem>_sim_state.npy` (missing `.npy` → scene skipped with a
 warning). Any folder of such pairs works.
 
 ```bash
-# LIBERO-Recovery-300, included in this checkout
---scene_dir "$STARVLA/LIBERO-Recovery-300/benchmark_failure/scenes" --num_scenes 0
-
 # one suite of the recovery library (includes its L4 scenes)
 --scene_dir "$STARVLA/benchmark_failure/scenes/libero_spatial"
 
-# Earlier 880-scene Assets collection (launcher default for the spatial suite)
+# curated library (launcher default)
 --scene_dir "$STARVLA/assets/scenes/selected_bddl_scenes_spatial"
 ```
 
