@@ -1,0 +1,46 @@
+{
+  "scene_id": "l4_injected__libero_10__STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy__episode_031__step0300",
+  "source": "libero_10",
+  "original_scene_id": "libero_10__STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy__episode_031__step0300",
+  "original_source": "libero_10",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "pick up the book and place it in the back compartment of the caddy",
+  "episode_index": 281,
+  "episode_idx_in_task": 31,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000281.npz",
+  "original_scene_dir": "benchmark_failure/scenes/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy/episode_031",
+  "scene_dir": "benchmark_failure/curated_300/L4/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy/episode_031",
+  "episode_length": 520,
+  "step": 300,
+  "timestamp_sec": 15.0,
+  "bddl_file": "benchmark_failure/curated_300/L4/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy/episode_031/l4i_step_0300.bddl",
+  "sim_state_file": "benchmark_failure/curated_300/L4/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy/episode_031/l4i_step_0300_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    40,
+    56
+  ],
+  "level": "L4",
+  "level_reason": "constructed: white_yellow_mug_1 disturbed (contact, gap 0.009m) onto desk_caddy_1",
+  "level_confidence": null,
+  "frame_index_in_npz": 300,
+  "vlm_model": null,
+  "injection": {
+    "seed": 20261013,
+    "settle_steps": 20,
+    "perturbed": {
+      "strategy": "onto",
+      "object": "white_yellow_mug_1",
+      "onto": "desk_caddy_1",
+      "param_m": 0.05,
+      "knocked_from_m": 0.333,
+      "ooi_moved_m": 0.003,
+      "validity": {
+        "contact": true,
+        "xy_gap_m": 0.009,
+        "dz_m": 0.05
+      }
+    }
+  }
+}

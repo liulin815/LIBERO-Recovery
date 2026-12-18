@@ -1,0 +1,29 @@
+{
+  "scene_id": "libero_spatial__pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate__episode_039__step0120",
+  "source": "libero_spatial",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "episode_index": 39,
+  "episode_idx_in_task": 39,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_spatial/libero_goal/raw/episode_000039.npz",
+  "scene_dir": "benchmark_failure/curated_300/L2/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate/episode_039",
+  "episode_length": 220,
+  "first_contact_step": 90,
+  "first_gripper_change_step": 45,
+  "step": 120,
+  "timestamp_sec": 6.0,
+  "bddl_file": "benchmark_failure/curated_300/L2/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate/episode_039/step_0120.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate/episode_039",
+  "sim_state_file": "benchmark_failure/curated_300/L2/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate/episode_039/step_0120_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    40,
+    80
+  ],
+  "level": "L2",
+  "level_reason": "机械臂抓取的黑色碗位置偏移，未对准盘子中心，需调整抓取位置而非简单重试",
+  "level_confidence": 0.9,
+  "frame_index_in_npz": 120,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

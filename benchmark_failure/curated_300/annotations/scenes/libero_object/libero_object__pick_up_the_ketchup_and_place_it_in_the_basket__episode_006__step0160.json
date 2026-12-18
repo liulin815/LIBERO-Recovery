@@ -1,0 +1,29 @@
+{
+  "scene_id": "libero_object__pick_up_the_ketchup_and_place_it_in_the_basket__episode_006__step0160",
+  "source": "libero_object",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "pick up the ketchup and place it in the basket",
+  "episode_index": 206,
+  "episode_idx_in_task": 6,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000206.npz",
+  "scene_dir": "benchmark_failure/curated_300/L3/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket/episode_006",
+  "episode_length": 280,
+  "first_contact_step": 63,
+  "first_gripper_change_step": 63,
+  "step": 160,
+  "timestamp_sec": 8.0,
+  "bddl_file": "benchmark_failure/curated_300/L3/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket/episode_006/step_0160.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket/episode_006",
+  "sim_state_file": "benchmark_failure/curated_300/L3/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket/episode_006/step_0160_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    8,
+    16
+  ],
+  "level": "L3",
+  "level_reason": "ketchup bottle has fallen on the floor, requiring state recovery before retrying the task",
+  "level_confidence": 0.9,
+  "frame_index_in_npz": 160,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

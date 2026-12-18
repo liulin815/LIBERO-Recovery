@@ -1,0 +1,29 @@
+{
+  "scene_id": "libero_10__LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket__episode_005__step0440",
+  "source": "libero_10",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "put both the cream cheese box and the butter in the basket",
+  "episode_index": 55,
+  "episode_idx_in_task": 5,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000055.npz",
+  "scene_dir": "benchmark_failure/curated_300/L2/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket/episode_005",
+  "episode_length": 520,
+  "first_contact_step": 42,
+  "first_gripper_change_step": 118,
+  "step": 440,
+  "timestamp_sec": 22.0,
+  "bddl_file": "benchmark_failure/curated_300/L2/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket/episode_005/step_0440.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket/episode_005",
+  "sim_state_file": "benchmark_failure/curated_300/L2/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket/episode_005/step_0440_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    40,
+    136
+  ],
+  "level": "L2",
+  "level_reason": "butter 已被部分放入篮子但未完全就位，需要调整放置动作而非简单重试",
+  "level_confidence": 0.9,
+  "frame_index_in_npz": 440,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

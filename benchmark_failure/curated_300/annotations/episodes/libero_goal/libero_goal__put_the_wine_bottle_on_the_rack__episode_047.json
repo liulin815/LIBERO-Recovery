@@ -1,0 +1,12 @@
+{
+ "ep_key": "libero_goal__put_the_wine_bottle_on_the_rack__episode_047",
+ "task": "put the wine bottle on the rack",
+ "source": "libero_goal",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000497.npz",
+ "episode_length": 300,
+ "stride": 8,
+ "fail_steps": [
+  48
+ ],
+ "raw": "```json\n{\"fail_steps\": [48]}\n```"
+}

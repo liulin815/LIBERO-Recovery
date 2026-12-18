@@ -1,0 +1,13 @@
+{
+ "ep_key": "libero_90__LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray__episode_20261009_173231_2601_024",
+ "task": "stack the left bowl on the right bowl and place them in the tray",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2601_000874.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  40,
+  88
+ ],
+ "raw": "```json\n{\n  \"fail_steps\": [\n    40,\n    88\n  ]\n}\n```"
+}

@@ -1,0 +1,12 @@
+{
+ "ep_key": "libero_object__pick_up_the_bbq_sauce_and_place_it_in_the_basket__episode_039",
+ "task": "pick up the bbq sauce and place it in the basket",
+ "source": "libero_object",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000189.npz",
+ "episode_length": 280,
+ "stride": 8,
+ "fail_steps": [
+  160
+ ],
+ "raw": "```json\n{\"fail_steps\": [160]}\n```"
+}

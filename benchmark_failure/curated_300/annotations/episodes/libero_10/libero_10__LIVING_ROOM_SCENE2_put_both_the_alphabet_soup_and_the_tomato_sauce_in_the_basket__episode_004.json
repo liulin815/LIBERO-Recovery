@@ -1,0 +1,12 @@
+{
+ "ep_key": "libero_10__LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket__episode_004",
+ "task": "put both the alphabet soup and the tomato sauce in the basket",
+ "source": "libero_10",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000004.npz",
+ "episode_length": 520,
+ "stride": 8,
+ "fail_steps": [
+  8
+ ],
+ "raw": "```json\n{\n    \"fail_steps\": [\n        8\n    ]\n}\n```"
+}

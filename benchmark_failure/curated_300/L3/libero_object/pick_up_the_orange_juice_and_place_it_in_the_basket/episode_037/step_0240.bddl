@@ -1,0 +1,120 @@
+(define (problem libero_floor_manipulation)
+  (:domain robosuite)
+  (:language pick the orange juice and place it in the basket)
+    (:regions
+      (orange_juice_1_init_region
+          (:target main_table)
+          (:ranges (
+              (0.04858345294619103 -0.14505301127263862 0.06858345294619103 -0.1250530112726386)
+            )
+          )
+          (:yaw_rotation (
+              (1.77875219999504 1.77875219999504)
+            )
+          )
+      )
+      (basket_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.020330815699789232 0.24250780428474017 -0.0003308156997892317 0.2625078042847402)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963275106143 1.5707963275106143)
+            )
+          )
+      )
+      (butter_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.13324773102410906 -0.25230215784341026 -0.11324773102410907 -0.23230215784341027)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (chocolate_pudding_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.16000011255647895 0.04999999999999999 -0.14000011255647893 0.06999999999999999)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (bbq_sauce_1_init_region
+          (:target main_table)
+          (:ranges (
+              (0.0850510442803588 -0.20735490806422663 0.10505104428035879 -0.1873549080642266)
+            )
+          )
+          (:yaw_rotation (
+              (1.6246202615002014 1.6246202615002014)
+            )
+          )
+      )
+      (ketchup_1_init_region
+          (:target main_table)
+          (:ranges (
+              (0.14000293001277916 0.020002414638914938 0.16000293001277918 0.040002414638914935)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963018006244 1.5707963018006244)
+            )
+          )
+      )
+      (salad_dressing_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.20999929383503887 -0.08999129741355179 -0.18999929383503886 -0.0699912974135518)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963481245086 1.5707963481245086)
+            )
+          )
+      )
+      (contain_region
+          (:target basket_1)
+      )
+    )
+
+  (:fixtures
+    floor - floor
+  )
+
+  (:objects
+    orange_juice_1 - orange_juice
+    basket_1 - basket
+    butter_1 - butter
+    chocolate_pudding_1 - chocolate_pudding
+    bbq_sauce_1 - bbq_sauce
+    ketchup_1 - ketchup
+    salad_dressing_1 - salad_dressing
+  )
+
+  (:obj_of_interest
+    orange_juice_1
+    basket_1
+  )
+
+  (:init
+    (On orange_juice_1 main_table_orange_juice_1_init_region)
+    (On basket_1 main_table_basket_1_init_region)
+    (On butter_1 main_table_butter_1_init_region)
+    (On chocolate_pudding_1 main_table_chocolate_pudding_1_init_region)
+    (On bbq_sauce_1 main_table_bbq_sauce_1_init_region)
+    (On ketchup_1 main_table_ketchup_1_init_region)
+    (On salad_dressing_1 main_table_salad_dressing_1_init_region)
+  )
+
+  (:goal
+    (And (in orange_juice_1 basket_1_contain_region))
+  )
+
+)

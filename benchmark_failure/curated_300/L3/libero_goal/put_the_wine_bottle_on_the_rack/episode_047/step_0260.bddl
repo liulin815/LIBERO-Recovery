@@ -1,0 +1,137 @@
+(define (problem libero_tabletop_manipulation)
+  (:domain robosuite)
+  (:language put the wine bottle on the rack)
+    (:regions
+      (akita_black_bowl_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.0967625199590705 -0.013316325914401936 -0.0767625199590705 0.006683674085598064)
+            )
+          )
+          (:yaw_rotation (
+              (1.570796320332714 1.570796320332714)
+            )
+          )
+      )
+      (cream_cheese_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.05380588351537376 0.11516313081140277 -0.03380588351537376 0.13516313081140277)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (wine_bottle_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.2033558460747371 -0.06011274373384777 -0.1833558460747371 -0.04011274373384777)
+            )
+          )
+          (:yaw_rotation (
+              (-1.8019297280620203 -1.8019297280620203)
+            )
+          )
+      )
+      (plate_1_init_region
+          (:target main_table)
+          (:ranges (
+              (0.035594861211865454 -0.028221571560269318 0.05559486121186546 -0.00822157156026932)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707962463648597 1.5707962463648597)
+            )
+          )
+      )
+      (wooden_cabinet_1_init_region
+          (:target main_table)
+          (:ranges (
+              (0.022169597011465918 -0.2592542905061359 0.04216959701146592 -0.23925429050613592)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (flat_stove_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.42116942799941426 0.20076878260477962 -0.40116942799941424 0.22076878260477964)
+            )
+          )
+      )
+      (wine_rack_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.2628303301502943 -0.2783986609352399 -0.24283033015029426 -0.2583986609352399)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (top_region
+          (:target wooden_cabinet_1)
+      )
+      (middle_region
+          (:target wooden_cabinet_1)
+      )
+      (bottom_region
+          (:target wooden_cabinet_1)
+      )
+      (top_side
+          (:target wooden_cabinet_1)
+      )
+      (cook_region
+          (:target flat_stove_1)
+      )
+      (right_region
+          (:target bowl_drainer_1)
+      )
+      (left_region
+          (:target bowl_drainer_1)
+      )
+      (top_region
+          (:target wine_rack_1)
+      )
+    )
+
+  (:fixtures
+    main_table - table
+    wooden_cabinet_1 - wooden_cabinet
+    flat_stove_1 - flat_stove
+    wine_rack_1 - wine_rack
+  )
+
+  (:objects
+    akita_black_bowl_1 - akita_black_bowl
+    cream_cheese_1 - cream_cheese
+    wine_bottle_1 - wine_bottle
+    plate_1 - plate
+  )
+
+  (:obj_of_interest
+    wine_bottle_1
+    wine_rack_1_top_region
+  )
+
+  (:init
+    (On akita_black_bowl_1 main_table_akita_black_bowl_1_init_region)
+    (On cream_cheese_1 main_table_cream_cheese_1_init_region)
+    (On wine_bottle_1 main_table_wine_bottle_1_init_region)
+    (On plate_1 main_table_plate_1_init_region)
+    (On wooden_cabinet_1 main_table_wooden_cabinet_1_init_region)
+    (On flat_stove_1 main_table_flat_stove_1_init_region)
+    (On wine_rack_1 main_table_wine_rack_1_init_region)
+  )
+
+  (:goal
+    (And (on wine_bottle_1 wine_rack_1_top_region))
+  )
+
+)

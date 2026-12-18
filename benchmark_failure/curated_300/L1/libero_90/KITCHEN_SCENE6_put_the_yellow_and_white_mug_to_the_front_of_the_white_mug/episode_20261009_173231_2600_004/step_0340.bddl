@@ -1,0 +1,67 @@
+(define (problem libero_kitchen_tabletop_manipulation)
+  (:domain robosuite)
+  (:language put the yellow and white mug to the front of the white mug)
+    (:regions
+      (porcelain_mug_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.124264713013645 -0.24691333704094226 -0.10426471301364501 -0.22691333704094224)
+            )
+          )
+          (:yaw_rotation (
+              (-1.5707943641843507 -1.5707943641843507)
+            )
+          )
+      )
+      (white_yellow_mug_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.02729691499841566 -0.03353836386193319 -0.0072969149984156625 -0.013538363861933191)
+            )
+          )
+          (:yaw_rotation (
+              (-1.5792464739070318 -1.5792464739070318)
+            )
+          )
+      )
+      (microwave_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.009171157358095608 0.3421554150288773 0.010828842641904392 0.3621554150288773)
+            )
+          )
+      )
+      (top_side
+          (:target microwave_1)
+      )
+      (heating_region
+          (:target microwave_1)
+      )
+    )
+
+  (:fixtures
+    kitchen_table - kitchen_table
+    microwave_1 - microwave
+  )
+
+  (:objects
+    porcelain_mug_1 - porcelain_mug
+    white_yellow_mug_1 - white_yellow_mug
+  )
+
+  (:obj_of_interest
+    porcelain_mug_1
+    white_yellow_mug_1
+  )
+
+  (:init
+    (On porcelain_mug_1 kitchen_table_porcelain_mug_1_init_region)
+    (On white_yellow_mug_1 kitchen_table_white_yellow_mug_1_init_region)
+    (On microwave_1 kitchen_table_microwave_1_init_region)
+  )
+
+  (:goal
+    (And (on white_yellow_mug_1 kitchen_table_porcelain_mug_front_region))
+  )
+
+)

@@ -1,0 +1,45 @@
+{
+  "scene_id": "l4_injected__libero_object__pick_up_the_cream_cheese_and_place_it_in_the_basket__episode_043__step0080",
+  "source": "libero_object",
+  "original_scene_id": "libero_object__pick_up_the_cream_cheese_and_place_it_in_the_basket__episode_043__step0080",
+  "original_source": "libero_object",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "pick up the cream cheese and place it in the basket",
+  "episode_index": 93,
+  "episode_idx_in_task": 43,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000093.npz",
+  "original_scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket/episode_043",
+  "scene_dir": "benchmark_failure/curated_300/L4/libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket/episode_043",
+  "episode_length": 280,
+  "step": 80,
+  "timestamp_sec": 4.0,
+  "bddl_file": "benchmark_failure/curated_300/L4/libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket/episode_043/l4i_step_0080.bddl",
+  "sim_state_file": "benchmark_failure/curated_300/L4/libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket/episode_043/l4i_step_0080_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    48
+  ],
+  "level": "L4",
+  "level_reason": "constructed: tomato_sauce_1 disturbed (contact, gap 0.008m) onto cream_cheese_1",
+  "level_confidence": null,
+  "frame_index_in_npz": 80,
+  "vlm_model": null,
+  "injection": {
+    "seed": 20261013,
+    "settle_steps": 20,
+    "perturbed": {
+      "strategy": "onto",
+      "object": "tomato_sauce_1",
+      "onto": "cream_cheese_1",
+      "param_m": 0.05,
+      "knocked_from_m": 0.121,
+      "ooi_moved_m": 0.005,
+      "validity": {
+        "contact": true,
+        "xy_gap_m": 0.008,
+        "dz_m": 0.053
+      }
+    }
+  }
+}

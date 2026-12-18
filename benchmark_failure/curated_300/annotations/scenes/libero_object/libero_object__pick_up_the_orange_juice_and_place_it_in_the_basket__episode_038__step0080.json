@@ -1,0 +1,28 @@
+{
+  "scene_id": "libero_object__pick_up_the_orange_juice_and_place_it_in_the_basket__episode_038__step0080",
+  "source": "libero_object",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "pick up the orange juice and place it in the basket",
+  "episode_index": 488,
+  "episode_idx_in_task": 38,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000488.npz",
+  "scene_dir": "benchmark_failure/curated_300/L2/libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket/episode_038",
+  "episode_length": 280,
+  "first_contact_step": 56,
+  "first_gripper_change_step": 54,
+  "step": 80,
+  "timestamp_sec": 4.0,
+  "bddl_file": "benchmark_failure/curated_300/L2/libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket/episode_038/step_0080.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket/episode_038",
+  "sim_state_file": "benchmark_failure/curated_300/L2/libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket/episode_038/step_0080_sim_state.npy",
+  "stage": "mid-fail",
+  "fail_steps": [
+    64
+  ],
+  "level": "L2",
+  "level_reason": "机械臂抓取橙汁时未正确对准，导致橙汁瓶位置偏移且未放入篮中，需调整抓取位置而非简单重试",
+  "level_confidence": 0.85,
+  "frame_index_in_npz": 80,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

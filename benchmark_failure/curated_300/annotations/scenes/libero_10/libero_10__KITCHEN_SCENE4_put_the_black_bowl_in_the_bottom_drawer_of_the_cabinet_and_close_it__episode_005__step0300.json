@@ -1,0 +1,29 @@
+{
+  "scene_id": "libero_10__KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it__episode_005__step0300",
+  "source": "libero_10",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "episode_index": 155,
+  "episode_idx_in_task": 5,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000155.npz",
+  "scene_dir": "benchmark_failure/curated_300/L3/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it/episode_005",
+  "episode_length": 520,
+  "first_contact_step": 98,
+  "first_gripper_change_step": 103,
+  "step": 300,
+  "timestamp_sec": 15.0,
+  "bddl_file": "benchmark_failure/curated_300/L3/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it/episode_005/step_0300.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it/episode_005",
+  "sim_state_file": "benchmark_failure/curated_300/L3/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it/episode_005/step_0300_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    40,
+    152
+  ],
+  "level": "L3",
+  "level_reason": "黑色碗未放入抽屉且抽屉未关闭，物体状态未达到任务要求，需先恢复物体位置",
+  "level_confidence": 0.9,
+  "frame_index_in_npz": 300,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

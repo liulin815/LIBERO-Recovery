@@ -1,0 +1,12 @@
+{
+ "ep_key": "libero_goal__put_the_cream_cheese_in_the_bowl__episode_009",
+ "task": "put the cream cheese in the bowl",
+ "source": "libero_goal",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000309.npz",
+ "episode_length": 300,
+ "stride": 8,
+ "fail_steps": [
+  48
+ ],
+ "raw": "```json\n{\"fail_steps\": [48]}\n```"
+}

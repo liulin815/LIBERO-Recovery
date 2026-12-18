@@ -1,0 +1,29 @@
+{
+  "scene_id": "libero_90__KITCHEN_SCENE8_turn_off_the_stove__episode_20261009_173231_2600_012__step0120",
+  "source": "libero_90",
+  "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+  "task": "turn off the stove",
+  "episode_index": 812,
+  "episode_idx_in_task": 12,
+  "run_id": "20261009_173231_2600",
+  "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2600_000812.npz",
+  "scene_dir": "benchmark_failure/curated_300/L1/libero_90/KITCHEN_SCENE8_turn_off_the_stove/episode_20261009_173231_2600_012",
+  "episode_length": 400,
+  "first_contact_step": 86,
+  "first_gripper_change_step": 85,
+  "step": 120,
+  "timestamp_sec": 6.0,
+  "bddl_file": "benchmark_failure/curated_300/L1/libero_90/KITCHEN_SCENE8_turn_off_the_stove/episode_20261009_173231_2600_012/step_0120.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE8_turn_off_the_stove/episode_20261009_173231_2600_012",
+  "sim_state_file": "benchmark_failure/curated_300/L1/libero_90/KITCHEN_SCENE8_turn_off_the_stove/episode_20261009_173231_2600_012/step_0120_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    8,
+    16
+  ],
+  "level": "L1",
+  "level_reason": "机械臂未实际操作炉灶，状态未改变，重新执行关闭动作即可",
+  "level_confidence": 0.9,
+  "frame_index_in_npz": 120,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

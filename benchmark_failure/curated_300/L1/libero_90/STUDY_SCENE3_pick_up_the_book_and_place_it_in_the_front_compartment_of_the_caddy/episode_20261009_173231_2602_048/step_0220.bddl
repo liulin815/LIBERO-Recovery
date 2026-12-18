@@ -1,0 +1,90 @@
+(define (problem libero_study_tabletop_manipulation)
+  (:domain robosuite)
+  (:language pick up the book and place it in the front compartment of the caddy)
+    (:regions
+      (black_book_1_init_region
+          (:target study_table)
+          (:ranges (
+              (-0.365038233901931 -0.1794124667222947 -0.345038233901931 -0.15941246672229467)
+            )
+          )
+          (:yaw_rotation (
+              (3.0195546561857927 3.0195546561857927)
+            )
+          )
+      )
+      (red_coffee_mug_1_init_region
+          (:target study_table)
+          (:ranges (
+              (0.0033199189370445355 0.15066921086410237 0.023319918937044534 0.1706692108641024)
+            )
+          )
+          (:yaw_rotation (
+              (-1.5707952226075643 -1.5707952226075643)
+            )
+          )
+      )
+      (porcelain_mug_1_init_region
+          (:target study_table)
+          (:ranges (
+              (-0.22419515186408884 -0.01747779100168066 -0.20419515186408882 0.002522208998319341)
+            )
+          )
+          (:yaw_rotation (
+              (-1.5707949823196 -1.5707949823196)
+            )
+          )
+      )
+      (desk_caddy_1_init_region
+          (:target study_table)
+          (:ranges (
+              (-0.4022819412055225 -0.14974733629529 -0.3822819412055225 -0.12974733629528998)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (right_contain_region
+          (:target desk_caddy_1)
+      )
+      (left_contain_region
+          (:target desk_caddy_1)
+      )
+      (back_contain_region
+          (:target desk_caddy_1)
+      )
+      (front_contain_region
+          (:target desk_caddy_1)
+      )
+    )
+
+  (:fixtures
+    study_table - study_table
+    desk_caddy_1 - desk_caddy
+  )
+
+  (:objects
+    black_book_1 - black_book
+    red_coffee_mug_1 - red_coffee_mug
+    porcelain_mug_1 - porcelain_mug
+  )
+
+  (:obj_of_interest
+    black_book_1
+    desk_caddy_1
+  )
+
+  (:init
+    (On black_book_1 study_table_black_book_1_init_region)
+    (On red_coffee_mug_1 study_table_red_coffee_mug_1_init_region)
+    (On porcelain_mug_1 study_table_porcelain_mug_1_init_region)
+    (On desk_caddy_1 study_table_desk_caddy_1_init_region)
+  )
+
+  (:goal
+    (And (in black_book_1 desk_caddy_1_front_contain_region))
+  )
+
+)

@@ -1,0 +1,120 @@
+(define (problem libero_floor_manipulation)
+  (:domain robosuite)
+  (:language pick the alphabet soup and place it in the basket)
+    (:regions
+      (alphabet_soup_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.0360536337022579 0.2809212122097852 -0.016053633702257902 0.30092121220978524)
+            )
+          )
+          (:yaw_rotation (
+              (2.905503029775973 2.905503029775973)
+            )
+          )
+      )
+      (basket_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.001303939235561687 0.2596033449949975 0.01869606076443831 0.2796033449949975)
+            )
+          )
+          (:yaw_rotation (
+              (1.570681090586419 1.570681090586419)
+            )
+          )
+      )
+      (salad_dressing_1_init_region
+          (:target main_table)
+          (:ranges (
+              (0.04000070616496108 -0.1099912974135518 0.06000070616496109 -0.08999129741355182)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963481245086 1.5707963481245086)
+            )
+          )
+      )
+      (cream_cheese_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.1600784246431839 0.046194139962786256 -0.14007842464318387 0.06619413996278625)
+            )
+          )
+          (:yaw_rotation (
+              (-3.141592653589793 -3.141592653589793)
+            )
+          )
+      )
+      (milk_1_init_region
+          (:target main_table)
+          (:ranges (
+              (0.09224561014220628 -0.20523979466836748 0.11224561014220627 -0.18523979466836746)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963264195688 1.5707963264195688)
+            )
+          )
+      )
+      (tomato_sauce_1_init_region
+          (:target main_table)
+          (:ranges (
+              (0.14023904907137041 0.020060797038724612 0.16023904907137043 0.04006079703872461)
+            )
+          )
+          (:yaw_rotation (
+              (3.1415868920728793 3.1415868920728793)
+            )
+          )
+      )
+      (butter_1_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.20568553487121083 -0.08804459103479102 -0.1856855348712108 -0.06804459103479103)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (contain_region
+          (:target basket_1)
+      )
+    )
+
+  (:fixtures
+    floor - floor
+  )
+
+  (:objects
+    alphabet_soup_1 - alphabet_soup
+    basket_1 - basket
+    salad_dressing_1 - salad_dressing
+    cream_cheese_1 - cream_cheese
+    milk_1 - milk
+    tomato_sauce_1 - tomato_sauce
+    butter_1 - butter
+  )
+
+  (:obj_of_interest
+    alphabet_soup_1
+    basket_1
+  )
+
+  (:init
+    (On alphabet_soup_1 main_table_alphabet_soup_1_init_region)
+    (On basket_1 main_table_basket_1_init_region)
+    (On salad_dressing_1 main_table_salad_dressing_1_init_region)
+    (On cream_cheese_1 main_table_cream_cheese_1_init_region)
+    (On milk_1 main_table_milk_1_init_region)
+    (On tomato_sauce_1 main_table_tomato_sauce_1_init_region)
+    (On butter_1 main_table_butter_1_init_region)
+  )
+
+  (:goal
+    (And (in alphabet_soup_1 basket_1_contain_region))
+  )
+
+)

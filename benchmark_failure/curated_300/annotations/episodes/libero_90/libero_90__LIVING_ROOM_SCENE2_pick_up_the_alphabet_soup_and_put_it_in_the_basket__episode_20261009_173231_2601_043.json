@@ -1,0 +1,13 @@
+{
+ "ep_key": "libero_90__LIVING_ROOM_SCENE2_pick_up_the_alphabet_soup_and_put_it_in_the_basket__episode_20261009_173231_2601_043",
+ "task": "pick up the alphabet soup and put it in the basket",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2601_000243.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  40,
+  120
+ ],
+ "raw": "```json\n{\n    \"fail_steps\": [\n        40,\n        120\n    ]\n}\n```"
+}

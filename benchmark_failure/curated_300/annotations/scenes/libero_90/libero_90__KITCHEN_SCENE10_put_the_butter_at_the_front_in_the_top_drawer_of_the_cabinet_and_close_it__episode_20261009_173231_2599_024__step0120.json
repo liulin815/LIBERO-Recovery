@@ -1,0 +1,30 @@
+{
+  "scene_id": "libero_90__KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it__episode_20261009_173231_2599_024__step0120",
+  "source": "libero_90",
+  "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+  "task": "put the butter at the front in the top drawer of the cabinet and close it",
+  "episode_index": 224,
+  "episode_idx_in_task": 24,
+  "run_id": "20261009_173231_2599",
+  "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2599_000224.npz",
+  "scene_dir": "benchmark_failure/curated_300/L3/libero_90/KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it/episode_20261009_173231_2599_024",
+  "episode_length": 400,
+  "first_contact_step": 46,
+  "first_gripper_change_step": 51,
+  "step": 120,
+  "timestamp_sec": 6.0,
+  "bddl_file": "benchmark_failure/curated_300/L3/libero_90/KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it/episode_20261009_173231_2599_024/step_0120.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it/episode_20261009_173231_2599_024",
+  "sim_state_file": "benchmark_failure/curated_300/L3/libero_90/KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it/episode_20261009_173231_2599_024/step_0120_sim_state.npy",
+  "stage": "mid-fail",
+  "fail_steps": [
+    40,
+    120,
+    136
+  ],
+  "level": "L3",
+  "level_reason": "butter blocks are scattered and not in the drawer, need to recover object positions",
+  "level_confidence": 0.9,
+  "frame_index_in_npz": 120,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

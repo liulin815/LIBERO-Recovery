@@ -1,0 +1,31 @@
+{
+ "ep_key": "libero_10__LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate__episode_033",
+ "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+ "source": "libero_10",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000233.npz",
+ "episode_length": 520,
+ "stride": 8,
+ "fail_steps": [
+  16,
+  32,
+  48,
+  64,
+  80,
+  96,
+  112,
+  128,
+  144,
+  160,
+  176,
+  192,
+  208,
+  224,
+  240,
+  256,
+  272,
+  288,
+  304,
+  320
+ ],
+ "raw": "```json\n{\n    \"fail_steps\": [\n        16,\n        32,\n        48,\n        64,\n        80,\n        96,\n        112,\n        128,\n        144,\n        160,\n        176,\n        192,\n        208,\n        224,\n        240,\n        256,\n        272,\n        288,\n        304,\n        320\n    ]\n}\n```"
+}

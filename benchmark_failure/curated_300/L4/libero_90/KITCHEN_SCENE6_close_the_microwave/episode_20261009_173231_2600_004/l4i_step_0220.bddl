@@ -1,0 +1,94 @@
+(define (problem libero_kitchen_tabletop_manipulation)
+  (:domain robosuite)
+  (:language close the microwave)
+    (:regions
+      (porcelain_mug_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.1273747666772248 -0.23770536545040324 -0.1073747666772248 -0.21770536545040323)
+            )
+          )
+          (:yaw_rotation (
+              (-1.5707943641843507 -1.5707943641843507)
+            )
+          )
+      )
+      (white_yellow_mug_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.02365874572566563 -0.03756759695266936 -0.0036587457256656297 -0.017567596952669358)
+            )
+          )
+          (:yaw_rotation (
+              (-1.5225958197450706 -1.5225958197450706)
+            )
+          )
+      )
+      (microwave_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.0013758796062195641 0.33049798455100693 0.018624120393780436 0.35049798455100695)
+            )
+          )
+      )
+      (microwave_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.01 0.33999999999999997 0.01 0.36)
+            )
+          )
+      )
+      (white_yellow_mug_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.025 -0.025 0.025 0.025)
+            )
+          )
+      )
+      (porcelain_mug_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.125 -0.275 -0.07500000000000001 -0.225)
+            )
+          )
+      )
+      (porcelain_mug_front_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.05 -0.3 0.05 -0.2)
+            )
+          )
+      )
+      (top_side
+          (:target microwave_1)
+      )
+      (heating_region
+          (:target microwave_1)
+      )
+    )
+
+  (:fixtures
+    kitchen_table - kitchen_table
+    microwave_1 - microwave
+  )
+
+  (:objects
+    porcelain_mug_1 - porcelain_mug
+    white_yellow_mug_1 - white_yellow_mug
+  )
+
+  (:obj_of_interest
+    microwave_1
+  )
+
+  (:init
+    (On porcelain_mug_1 kitchen_table_porcelain_mug_1_init_region)
+    (On white_yellow_mug_1 kitchen_table_white_yellow_mug_1_init_region)
+    (On microwave_1 kitchen_table_microwave_1_init_region)
+  )
+
+  (:goal
+    (And (close microwave_1))
+  )
+
+)

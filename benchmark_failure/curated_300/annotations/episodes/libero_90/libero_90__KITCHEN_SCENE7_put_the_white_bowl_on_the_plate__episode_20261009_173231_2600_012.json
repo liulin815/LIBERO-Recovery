@@ -1,0 +1,13 @@
+{
+ "ep_key": "libero_90__KITCHEN_SCENE7_put_the_white_bowl_on_the_plate__episode_20261009_173231_2600_012",
+ "task": "put the white bowl on the plate",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2600_000662.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  8,
+  24
+ ],
+ "raw": "```json\n{\"fail_steps\": [8, 24]}\n```"
+}

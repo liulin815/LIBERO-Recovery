@@ -1,0 +1,46 @@
+{
+  "scene_id": "l4_injected__libero_10__LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket__episode_009__step0300",
+  "source": "libero_10",
+  "original_scene_id": "libero_10__LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket__episode_009__step0300",
+  "original_source": "libero_10",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "put both the alphabet soup and the tomato sauce in the basket",
+  "episode_index": 9,
+  "episode_idx_in_task": 9,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000009.npz",
+  "original_scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_009",
+  "scene_dir": "benchmark_failure/curated_300/L4/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_009",
+  "episode_length": 520,
+  "step": 300,
+  "timestamp_sec": 15.0,
+  "bddl_file": "benchmark_failure/curated_300/L4/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_009/l4i_step_0300.bddl",
+  "sim_state_file": "benchmark_failure/curated_300/L4/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_009/l4i_step_0300_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    40,
+    64
+  ],
+  "level": "L4",
+  "level_reason": "constructed: milk_1 disturbed (contact, gap 0.071m) onto alphabet_soup_1",
+  "level_confidence": null,
+  "frame_index_in_npz": 300,
+  "vlm_model": null,
+  "injection": {
+    "seed": 20261013,
+    "settle_steps": 20,
+    "perturbed": {
+      "strategy": "beside",
+      "object": "milk_1",
+      "onto": "alphabet_soup_1",
+      "param_m": 0.06,
+      "knocked_from_m": 0.16,
+      "ooi_moved_m": 0.003,
+      "validity": {
+        "contact": true,
+        "xy_gap_m": 0.071,
+        "dz_m": -0.002
+      }
+    }
+  }
+}

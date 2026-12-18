@@ -1,0 +1,103 @@
+(define (problem libero_kitchen_tabletop_manipulation)
+  (:domain robosuite)
+  (:language put the black bowl at the front on the plate)
+    (:regions
+      (akita_black_bowl_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (0.004574879323338195 -0.019558095485259358 0.024574879323338197 0.0004419045147406441)
+            )
+          )
+          (:yaw_rotation (
+              (1.3627738077429397 1.3627738077429397)
+            )
+          )
+      )
+      (akita_black_bowl_2_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.04702060191393694 0.18549020329144658 -0.02702060191393694 0.2054902032914466)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963203327142 1.5707963203327142)
+            )
+          )
+      )
+      (akita_black_bowl_3_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.14705968192523633 0.04433433667621277 -0.1270596819252363 0.06433433667621277)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963203327142 1.5707963203327142)
+            )
+          )
+      )
+      (plate_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.031729337255097724 0.009357268586898839 -0.011729337255097722 0.02935726858689884)
+            )
+          )
+          (:yaw_rotation (
+              (1.566862906650169 1.566862906650169)
+            )
+          )
+      )
+      (wooden_cabinet_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.008736897476802436 -0.31863875249777046 0.011263102523197564 -0.29863875249777044)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (top_side
+          (:target wooden_cabinet_1)
+      )
+      (top_region
+          (:target wooden_cabinet_1)
+      )
+      (middle_region
+          (:target wooden_cabinet_1)
+      )
+      (bottom_region
+          (:target wooden_cabinet_1)
+      )
+    )
+
+  (:fixtures
+    kitchen_table - kitchen_table
+    wooden_cabinet_1 - wooden_cabinet
+  )
+
+  (:objects
+    akita_black_bowl_1 - akita_black_bowl
+    akita_black_bowl_2 - akita_black_bowl
+    akita_black_bowl_3 - akita_black_bowl
+    plate_1 - plate
+  )
+
+  (:obj_of_interest
+    akita_black_bowl_1
+    plate_1
+  )
+
+  (:init
+    (On akita_black_bowl_1 kitchen_table_akita_black_bowl_1_init_region)
+    (On akita_black_bowl_2 kitchen_table_akita_black_bowl_2_init_region)
+    (On akita_black_bowl_3 kitchen_table_akita_black_bowl_3_init_region)
+    (On plate_1 kitchen_table_plate_1_init_region)
+    (On wooden_cabinet_1 kitchen_table_wooden_cabinet_1_init_region)
+  )
+
+  (:goal
+    (And (on akita_black_bowl_1 plate_1))
+  )
+
+)

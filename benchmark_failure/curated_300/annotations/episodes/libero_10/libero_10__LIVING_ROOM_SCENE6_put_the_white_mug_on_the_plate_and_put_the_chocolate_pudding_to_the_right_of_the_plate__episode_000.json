@@ -1,0 +1,12 @@
+{
+ "ep_key": "libero_10__LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate__episode_000",
+ "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+ "source": "libero_10",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000300.npz",
+ "episode_length": 520,
+ "stride": 8,
+ "fail_steps": [
+  80
+ ],
+ "raw": "```json\n{\n    \"fail_steps\": [\n        80\n    ]\n}\n```"
+}

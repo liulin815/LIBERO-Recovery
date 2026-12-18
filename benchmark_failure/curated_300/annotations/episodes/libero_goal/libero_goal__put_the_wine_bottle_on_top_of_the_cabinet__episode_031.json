@@ -1,0 +1,12 @@
+{
+ "ep_key": "libero_goal__put_the_wine_bottle_on_top_of_the_cabinet__episode_031",
+ "task": "put the wine bottle on top of the cabinet",
+ "source": "libero_goal",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000131.npz",
+ "episode_length": 300,
+ "stride": 8,
+ "fail_steps": [
+  16
+ ],
+ "raw": "```json\n{\n  \"fail_steps\": [\n    16\n  ]\n}\n```"
+}

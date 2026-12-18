@@ -1,0 +1,29 @@
+{
+  "scene_id": "libero_spatial__pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate__episode_044__step0180",
+  "source": "libero_spatial",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "pick up the black bowl on the cookie box and place it on the plate",
+  "episode_index": 194,
+  "episode_idx_in_task": 44,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_spatial/libero_goal/raw/episode_000194.npz",
+  "scene_dir": "benchmark_failure/curated_300/L3/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate/episode_044",
+  "episode_length": 220,
+  "first_contact_step": 60,
+  "first_gripper_change_step": 60,
+  "step": 180,
+  "timestamp_sec": 9.0,
+  "bddl_file": "benchmark_failure/curated_300/L3/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate/episode_044/step_0180.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate/episode_044",
+  "sim_state_file": "benchmark_failure/curated_300/L3/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate/episode_044/step_0180_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    40,
+    80
+  ],
+  "level": "L3",
+  "level_reason": "黑色碗未被正确拾取，任务相关物体状态被显著改变，需先恢复物体位置",
+  "level_confidence": 0.9,
+  "frame_index_in_npz": 180,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

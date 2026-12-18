@@ -1,0 +1,134 @@
+(define (problem libero_living_room_tabletop_manipulation)
+  (:domain robosuite)
+  (:language put both the alphabet soup and the tomato sauce in the basket)
+    (:regions
+      (alphabet_soup_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.027621661536294383 0.28107999579246556 -0.007621661536294384 0.3010799957924656)
+            )
+          )
+          (:yaw_rotation (
+              (2.367457611192152 2.367457611192152)
+            )
+          )
+      )
+      (cream_cheese_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (0.09920754198828352 -0.21646728268991489 0.11920754198828351 -0.19646728268991487)
+            )
+          )
+          (:yaw_rotation (
+              (-3.141592653589793 -3.141592653589793)
+            )
+          )
+      )
+      (tomato_sauce_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.11187088587600375 0.01957553207433458 -0.09187088587600375 0.039575532074334584)
+            )
+          )
+          (:yaw_rotation (
+              (3.141590615869006 3.141590615869006)
+            )
+          )
+      )
+      (ketchup_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.27610757273996417 -0.17244084620163072 -0.25610757273996415 -0.1524408462016307)
+            )
+          )
+          (:yaw_rotation (
+              (1.570796278892552 1.570796278892552)
+            )
+          )
+      )
+      (orange_juice_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.0313871886817203 -0.24952601562346868 -0.0113871886817203 -0.22952601562346867)
+            )
+          )
+          (:yaw_rotation (
+              (1.570796325656203 1.570796325656203)
+            )
+          )
+      )
+      (milk_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (0.03604550848942958 -0.1191851263207612 0.05604550848942958 -0.09918512632076121)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963256562059 1.5707963256562059)
+            )
+          )
+      )
+      (butter_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (0.06490935271201217 0.016334517882058724 0.08490935271201216 0.03633451788205872)
+            )
+          )
+          (:yaw_rotation (
+              (-3.141592653589793 -3.141592653589793)
+            )
+          )
+      )
+      (basket_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.004858624446998698 0.2468575843218639 0.015141375553001303 0.2668575843218639)
+            )
+          )
+          (:yaw_rotation (
+              (1.5581145568714467 1.5581145568714467)
+            )
+          )
+      )
+      (contain_region
+          (:target basket_1)
+      )
+    )
+
+  (:fixtures
+    living_room_table - living_room_table
+  )
+
+  (:objects
+    alphabet_soup_1 - alphabet_soup
+    cream_cheese_1 - cream_cheese
+    tomato_sauce_1 - tomato_sauce
+    ketchup_1 - ketchup
+    orange_juice_1 - orange_juice
+    milk_1 - milk
+    butter_1 - butter
+    basket_1 - basket
+  )
+
+  (:obj_of_interest
+    alphabet_soup_1
+    tomato_sauce_1
+    basket_1
+  )
+
+  (:init
+    (On alphabet_soup_1 living_room_table_alphabet_soup_1_init_region)
+    (On cream_cheese_1 living_room_table_cream_cheese_1_init_region)
+    (On tomato_sauce_1 living_room_table_tomato_sauce_1_init_region)
+    (On ketchup_1 living_room_table_ketchup_1_init_region)
+    (On orange_juice_1 living_room_table_orange_juice_1_init_region)
+    (On milk_1 living_room_table_milk_1_init_region)
+    (On butter_1 living_room_table_butter_1_init_region)
+    (On basket_1 living_room_table_basket_1_init_region)
+  )
+
+  (:goal
+    (And (in alphabet_soup_1 basket_1_contain_region) (in tomato_sauce_1 basket_1_contain_region))
+  )
+
+)

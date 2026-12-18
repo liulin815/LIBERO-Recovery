@@ -1,0 +1,127 @@
+(define (problem libero_living_room_tabletop_manipulation)
+  (:domain robosuite)
+  (:language put the white mug on the left plate and put the yellow and white mug on the right plate)
+    (:regions
+      (porcelain_mug_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.08350333648453066 -0.19117602909096643 -0.06350333648453067 -0.1711760290909664)
+            )
+          )
+          (:yaw_rotation (
+              (-1.44726913569382 -1.44726913569382)
+            )
+          )
+      )
+      (red_coffee_mug_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.2023844317506398 -0.008483035931508476 -0.18238443175063979 0.011516964068491524)
+            )
+          )
+          (:yaw_rotation (
+              (-1.6322871882194117 -1.6322871882194117)
+            )
+          )
+      )
+      (white_yellow_mug_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.030131934803949094 0.11019596463863279 -0.010131934803949092 0.13019596463863278)
+            )
+          )
+          (:yaw_rotation (
+              (-1.5707967945665655 -1.5707967945665655)
+            )
+          )
+      )
+      (plate_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.006891431081780785 -0.3625627950091189 0.013108568918219215 -0.3425627950091189)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707962748842514 1.5707962748842514)
+            )
+          )
+      )
+      (plate_2_init_region
+          (:target living_room_table)
+          (:ranges (
+              (0.011483072647260959 0.3102617560179923 0.03148307264726096 0.3302617560179923)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707962748842514 1.5707962748842514)
+            )
+          )
+      )
+      (plate_left_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.025 -0.325 0.025 -0.27499999999999997)
+            )
+          )
+      )
+      (plate_right_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.025 0.27499999999999997 0.025 0.325)
+            )
+          )
+      )
+      (porcelain_mug_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.125 -0.175 -0.07500000000000001 -0.125)
+            )
+          )
+      )
+      (white_yellow_mug_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.07500000000000001 0.07500000000000001 -0.025 0.125)
+            )
+          )
+      )
+      (red_coffee_mug_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.225 -0.025 -0.17500000000000002 0.025)
+            )
+          )
+      )
+    )
+
+  (:fixtures
+    living_room_table - living_room_table
+  )
+
+  (:objects
+    porcelain_mug_1 - porcelain_mug
+    red_coffee_mug_1 - red_coffee_mug
+    white_yellow_mug_1 - white_yellow_mug
+    plate_1 plate_2 - plate
+  )
+
+  (:obj_of_interest
+    plate_1
+    plate_2
+    white_yellow_mug_1
+    porcelain_mug_1
+  )
+
+  (:init
+    (On porcelain_mug_1 living_room_table_porcelain_mug_1_init_region)
+    (On red_coffee_mug_1 living_room_table_red_coffee_mug_1_init_region)
+    (On white_yellow_mug_1 living_room_table_white_yellow_mug_1_init_region)
+    (On plate_1 living_room_table_plate_1_init_region)
+    (On plate_2 living_room_table_plate_2_init_region)
+  )
+
+  (:goal
+    (And (on porcelain_mug_1 plate_1) (on white_yellow_mug_1 plate_2))
+  )
+
+)

@@ -1,0 +1,169 @@
+(define (problem libero_floor_manipulation)
+  (:domain robosuite)
+  (:language pick the milk and place it in the basket)
+    (:regions
+      (milk_1_init_region
+          (:target floor)
+          (:ranges (
+              (-0.22014583746479913 -0.21201763149945485 -0.2001458374647991 -0.19201763149945483)
+            )
+          )
+          (:yaw_rotation (
+              (-0.6598757266815212 -0.6598757266815212)
+            )
+          )
+      )
+      (basket_1_init_region
+          (:target floor)
+          (:ranges (
+              (-0.019009383927437278 0.25555212760122503 0.000990616072562723 0.27555212760122505)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963275106143 1.5707963275106143)
+            )
+          )
+      )
+      (cream_cheese_1_init_region
+          (:target floor)
+          (:ranges (
+              (0.037553285401310685 -0.1120940727973572 0.05755328540131069 -0.09209407279735721)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (tomato_sauce_1_init_region
+          (:target floor)
+          (:ranges (
+              (-0.15976095092862957 0.05006079703872596 -0.13976095092862956 0.07006079703872596)
+            )
+          )
+          (:yaw_rotation (
+              (3.1415868920728793 3.1415868920728793)
+            )
+          )
+      )
+      (butter_1_init_region
+          (:target floor)
+          (:ranges (
+              (0.08505963898084666 -0.20541447083967548 0.10505963898084665 -0.18541447083967547)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (orange_juice_1_init_region
+          (:target floor)
+          (:ranges (
+              (0.1400000652057283 0.01999837215392744 0.16000006520572832 0.03999837215392744)
+            )
+          )
+          (:yaw_rotation (
+              (1.570796326419571 1.570796326419571)
+            )
+          )
+      )
+      (chocolate_pudding_1_init_region
+          (:target floor)
+          (:ranges (
+              (-0.21000011255647896 -0.09 -0.19000011255647895 -0.07)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (bin_region
+          (:target floor)
+          (:ranges (
+              (-0.01 0.25 0.01 0.27)
+            )
+          )
+      )
+      (target_object_region
+          (:target floor)
+          (:ranges (
+              (-0.145 -0.265 -0.095 -0.215)
+            )
+          )
+      )
+      (other_object_region_0
+          (:target floor)
+          (:ranges (
+              (0.025 -0.125 0.07500000000000001 -0.07500000000000001)
+            )
+          )
+      )
+      (other_object_region_1
+          (:target floor)
+          (:ranges (
+              (-0.175 0.034999999999999996 -0.125 0.08499999999999999)
+            )
+          )
+      )
+      (other_object_region_2
+          (:target floor)
+          (:ranges (
+              (0.07500000000000001 -0.225 0.125 -0.17500000000000002)
+            )
+          )
+      )
+      (other_object_region_3
+          (:target floor)
+          (:ranges (
+              (0.125 0.0049999999999999975 0.175 0.055)
+            )
+          )
+      )
+      (other_object_region_4
+          (:target floor)
+          (:ranges (
+              (-0.225 -0.10500000000000001 -0.17500000000000002 -0.055)
+            )
+          )
+      )
+      (contain_region
+          (:target basket_1)
+      )
+    )
+
+  (:fixtures
+    floor - floor
+  )
+
+  (:objects
+    milk_1 - milk
+    basket_1 - basket
+    cream_cheese_1 - cream_cheese
+    tomato_sauce_1 - tomato_sauce
+    butter_1 - butter
+    orange_juice_1 - orange_juice
+    chocolate_pudding_1 - chocolate_pudding
+  )
+
+  (:obj_of_interest
+    milk_1
+    basket_1
+  )
+
+  (:init
+    (On milk_1 floor_milk_1_init_region)
+    (On basket_1 floor_basket_1_init_region)
+    (On cream_cheese_1 floor_cream_cheese_1_init_region)
+    (On tomato_sauce_1 floor_tomato_sauce_1_init_region)
+    (On butter_1 floor_butter_1_init_region)
+    (On orange_juice_1 floor_orange_juice_1_init_region)
+    (On chocolate_pudding_1 floor_chocolate_pudding_1_init_region)
+  )
+
+  (:goal
+    (And (in milk_1 basket_1_contain_region))
+  )
+
+)

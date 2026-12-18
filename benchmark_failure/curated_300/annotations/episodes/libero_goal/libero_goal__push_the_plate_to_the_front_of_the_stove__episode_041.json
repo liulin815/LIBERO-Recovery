@@ -1,0 +1,12 @@
+{
+ "ep_key": "libero_goal__push_the_plate_to_the_front_of_the_stove__episode_041",
+ "task": "push the plate to the front of the stove",
+ "source": "libero_goal",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000291.npz",
+ "episode_length": 300,
+ "stride": 8,
+ "fail_steps": [
+  0
+ ],
+ "raw": "```json\n{\"fail_steps\": [0]}\n```"
+}

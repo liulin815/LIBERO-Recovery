@@ -1,0 +1,45 @@
+{
+  "scene_id": "l4_injected__libero_90__KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it__episode_20261009_173231_2600_039__step0120",
+  "source": "libero_90",
+  "original_scene_id": "libero_90__KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it__episode_20261009_173231_2600_039__step0120",
+  "original_source": "libero_90",
+  "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+  "task": "turn on the stove and put the frying pan on it",
+  "episode_index": 1139,
+  "episode_idx_in_task": 39,
+  "run_id": "20261009_173231_2600",
+  "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2600_001139.npz",
+  "original_scene_dir": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it/episode_20261009_173231_2600_039",
+  "scene_dir": "benchmark_failure/curated_300/L4/libero_90/KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it/episode_20261009_173231_2600_039",
+  "episode_length": 400,
+  "step": 120,
+  "timestamp_sec": 6.0,
+  "bddl_file": "benchmark_failure/curated_300/L4/libero_90/KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it/episode_20261009_173231_2600_039/l4i_step_0120.bddl",
+  "sim_state_file": "benchmark_failure/curated_300/L4/libero_90/KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it/episode_20261009_173231_2600_039/l4i_step_0120_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    0
+  ],
+  "level": "L4",
+  "level_reason": "constructed: white_bowl_1 disturbed (contact, gap 0.091m) onto chefmate_8_frypan_1",
+  "level_confidence": null,
+  "frame_index_in_npz": 120,
+  "vlm_model": null,
+  "injection": {
+    "seed": 20261013,
+    "settle_steps": 20,
+    "perturbed": {
+      "strategy": "beside",
+      "object": "white_bowl_1",
+      "onto": "chefmate_8_frypan_1",
+      "param_m": 0.09,
+      "knocked_from_m": 0.199,
+      "ooi_moved_m": 0.016,
+      "validity": {
+        "contact": true,
+        "xy_gap_m": 0.091,
+        "dz_m": -0.007
+      }
+    }
+  }
+}

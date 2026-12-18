@@ -1,0 +1,28 @@
+{
+  "scene_id": "libero_goal__open_the_top_drawer_and_put_the_bowl_inside__episode_019__step0260",
+  "source": "libero_goal",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "open the top drawer and put the bowl inside",
+  "episode_index": 169,
+  "episode_idx_in_task": 19,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000169.npz",
+  "scene_dir": "benchmark_failure/curated_300/L3/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_019",
+  "episode_length": 300,
+  "first_contact_step": 49,
+  "first_gripper_change_step": null,
+  "step": 260,
+  "timestamp_sec": 13.0,
+  "bddl_file": "benchmark_failure/curated_300/L3/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_019/step_0260.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_019",
+  "sim_state_file": "benchmark_failure/curated_300/L3/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_019/step_0260_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    40
+  ],
+  "level": "L3",
+  "level_reason": "抽屉未打开且碗未放入，任务相关物体状态未达成预期，需先恢复抽屉打开状态",
+  "level_confidence": 0.9,
+  "frame_index_in_npz": 260,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

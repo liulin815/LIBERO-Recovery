@@ -1,0 +1,28 @@
+{
+  "scene_id": "libero_90__KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf__episode_20261009_173231_2600_014__step0340",
+  "source": "libero_90",
+  "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+  "task": "put the frying pan on the cabinet shelf",
+  "episode_index": 864,
+  "episode_idx_in_task": 14,
+  "run_id": "20261009_173231_2600",
+  "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2600_000864.npz",
+  "scene_dir": "benchmark_failure/curated_300/L2/libero_90/KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf/episode_20261009_173231_2600_014",
+  "episode_length": 400,
+  "first_contact_step": 95,
+  "first_gripper_change_step": 98,
+  "step": 340,
+  "timestamp_sec": 17.0,
+  "bddl_file": "benchmark_failure/curated_300/L2/libero_90/KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf/episode_20261009_173231_2600_014/step_0340.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf/episode_20261009_173231_2600_014",
+  "sim_state_file": "benchmark_failure/curated_300/L2/libero_90/KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf/episode_20261009_173231_2600_014/step_0340_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    104
+  ],
+  "level": "L2",
+  "level_reason": "机械臂持锅位置偏移，未对准柜架，需调整动作参数重新放置",
+  "level_confidence": 0.9,
+  "frame_index_in_npz": 340,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

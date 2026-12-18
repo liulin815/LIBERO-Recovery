@@ -1,0 +1,28 @@
+{
+  "scene_id": "libero_goal__push_the_plate_to_the_front_of_the_stove__episode_027__step0080",
+  "source": "libero_goal",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "push the plate to the front of the stove",
+  "episode_index": 277,
+  "episode_idx_in_task": 27,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000277.npz",
+  "scene_dir": "benchmark_failure/curated_300/L2/libero_goal/push_the_plate_to_the_front_of_the_stove/episode_027",
+  "episode_length": 300,
+  "first_contact_step": 55,
+  "first_gripper_change_step": 55,
+  "step": 80,
+  "timestamp_sec": 4.0,
+  "bddl_file": "benchmark_failure/curated_300/L2/libero_goal/push_the_plate_to_the_front_of_the_stove/episode_027/step_0080.bddl",
+  "original_scene_dir": "benchmark_failure/scenes/libero_goal/push_the_plate_to_the_front_of_the_stove/episode_027",
+  "sim_state_file": "benchmark_failure/curated_300/L2/libero_goal/push_the_plate_to_the_front_of_the_stove/episode_027/step_0080_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    0
+  ],
+  "level": "L2",
+  "level_reason": "plate position is slightly off and the arm is in a different orientation, requiring adaptation of the pushing action",
+  "level_confidence": 0.9,
+  "frame_index_in_npz": 80,
+  "vlm_model": "/H20_vepfs/liulin/Qwen3VL-27B"
+}

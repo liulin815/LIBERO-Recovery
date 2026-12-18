@@ -1,0 +1,86 @@
+(define (problem libero_kitchen_tabletop_manipulation)
+  (:domain robosuite)
+  (:language put the frying pan on the cabinet shelf)
+    (:regions
+      (white_bowl_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.139539777927443 0.08042735402303898 -0.11953977792744298 0.10042735402303897)
+            )
+          )
+          (:yaw_rotation (
+              (1.570796320533042 1.570796320533042)
+            )
+          )
+      )
+      (chefmate_8_frypan_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (0.03171920071899976 -0.10687792533612452 0.05171920071899976 -0.08687792533612453)
+            )
+          )
+          (:yaw_rotation (
+              (2.186659305639278 2.186659305639278)
+            )
+          )
+      )
+      (flat_stove_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.20353775776678917 0.29218773282089244 -0.18353775776678916 0.31218773282089246)
+            )
+          )
+      )
+      (wooden_two_layer_shelf_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.01028155888025054 -0.2598989326559732 0.00971844111974946 -0.23989893265597317)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (cook_region
+          (:target flat_stove_1)
+      )
+      (top_side
+          (:target wooden_two_layer_shelf_1)
+      )
+      (top_region
+          (:target wooden_two_layer_shelf_1)
+      )
+      (bottom_region
+          (:target wooden_two_layer_shelf_1)
+      )
+    )
+
+  (:fixtures
+    kitchen_table - kitchen_table
+    flat_stove_1 - flat_stove
+    wooden_two_layer_shelf_1 - wooden_two_layer_shelf
+  )
+
+  (:objects
+    white_bowl_1 - white_bowl
+    chefmate_8_frypan_1 - chefmate_8_frypan
+  )
+
+  (:obj_of_interest
+    chefmate_8_frypan_1
+    wooden_two_layer_shelf_1
+  )
+
+  (:init
+    (On white_bowl_1 kitchen_table_white_bowl_1_init_region)
+    (On chefmate_8_frypan_1 kitchen_table_chefmate_8_frypan_1_init_region)
+    (On flat_stove_1 kitchen_table_flat_stove_1_init_region)
+    (On wooden_two_layer_shelf_1 kitchen_table_wooden_two_layer_shelf_1_init_region)
+  )
+
+  (:goal
+    (And (in chefmate_8_frypan_1 wooden_two_layer_shelf_1_top_region))
+  )
+
+)

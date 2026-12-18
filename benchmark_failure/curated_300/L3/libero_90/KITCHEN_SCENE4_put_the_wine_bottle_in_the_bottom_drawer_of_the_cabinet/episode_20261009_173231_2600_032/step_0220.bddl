@@ -1,0 +1,89 @@
+(define (problem libero_kitchen_tabletop_manipulation)
+  (:domain robosuite)
+  (:language put the wine bottle in the bottom drawer of the cabinet)
+    (:regions
+      (akita_black_bowl_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (0.026292827477007195 -0.08400571626135826 0.0462928274770072 -0.06400571626135827)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963203327142 1.5707963203327142)
+            )
+          )
+      )
+      (wine_bottle_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.17465656392818818 0.053719732948044864 -0.15465656392818816 0.07371973294804486)
+            )
+          )
+          (:yaw_rotation (
+              (1.6067405283114562 1.6067405283114562)
+            )
+          )
+      )
+      (white_cabinet_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.008431552935849882 0.2916246366019749 0.011568447064150118 0.3116246366019749)
+            )
+          )
+      )
+      (wine_rack_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.10305397764746281 -0.30941750418194564 -0.08305397764746282 -0.2894175041819456)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (top_side
+          (:target white_cabinet_1)
+      )
+      (top_region
+          (:target white_cabinet_1)
+      )
+      (middle_region
+          (:target white_cabinet_1)
+      )
+      (bottom_region
+          (:target white_cabinet_1)
+      )
+      (top_region
+          (:target wine_rack_1)
+      )
+    )
+
+  (:fixtures
+    kitchen_table - kitchen_table
+    white_cabinet_1 - white_cabinet
+    wine_rack_1 - wine_rack
+  )
+
+  (:objects
+    akita_black_bowl_1 - akita_black_bowl
+    wine_bottle_1 - wine_bottle
+  )
+
+  (:obj_of_interest
+    wine_bottle_1
+    white_cabinet_1
+  )
+
+  (:init
+    (On akita_black_bowl_1 kitchen_table_akita_black_bowl_1_init_region)
+    (On wine_bottle_1 kitchen_table_wine_bottle_1_init_region)
+    (On white_cabinet_1 kitchen_table_white_cabinet_1_init_region)
+    (On wine_rack_1 kitchen_table_wine_rack_1_init_region)
+  )
+
+  (:goal
+    (And (in wine_bottle_1 white_cabinet_1_bottom_region))
+  )
+
+)

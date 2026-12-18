@@ -1,0 +1,46 @@
+{
+  "scene_id": "l4_injected__libero_spatial__pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate__episode_047__step0120",
+  "source": "libero_spatial",
+  "original_scene_id": "libero_spatial__pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate__episode_047__step0120",
+  "original_source": "libero_spatial",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "pick up the black bowl on the ramekin and place it on the plate",
+  "episode_index": 297,
+  "episode_idx_in_task": 47,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_spatial/libero_goal/raw/episode_000297.npz",
+  "original_scene_dir": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate/episode_047",
+  "scene_dir": "benchmark_failure/curated_300/L4/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate/episode_047",
+  "episode_length": 220,
+  "step": 120,
+  "timestamp_sec": 6.0,
+  "bddl_file": "benchmark_failure/curated_300/L4/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate/episode_047/l4i_step_0120.bddl",
+  "sim_state_file": "benchmark_failure/curated_300/L4/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate/episode_047/l4i_step_0120_sim_state.npy",
+  "stage": "mid-fail",
+  "fail_steps": [
+    40,
+    112
+  ],
+  "level": "L4",
+  "level_reason": "constructed: cookies_1 disturbed (contact, gap 0.064m) onto plate_1",
+  "level_confidence": null,
+  "frame_index_in_npz": 120,
+  "vlm_model": null,
+  "injection": {
+    "seed": 20261013,
+    "settle_steps": 20,
+    "perturbed": {
+      "strategy": "beside",
+      "object": "cookies_1",
+      "onto": "plate_1",
+      "param_m": 0.06,
+      "knocked_from_m": 0.178,
+      "ooi_moved_m": 0.002,
+      "validity": {
+        "contact": true,
+        "xy_gap_m": 0.064,
+        "dz_m": -0.004
+      }
+    }
+  }
+}
