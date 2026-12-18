@@ -35,7 +35,7 @@ comparable quantity.
 
 | Feature | Description |
 |---|---|
-| 🧩 **the subset of libero-recover will released in 12/25!!!!!!!!!**
+| **[Curated 300](#curated-300)** | **75 snapshots per level** across all five suites. [Download ZIP](https://raw.githubusercontent.com/liulin815/LIBERO-Recovery/main/benchmark_failure/300_scenes.zip) |
 | 🧩 **4,803 real failure scenes** | Covering all five suites (`libero_spatial` / `object` / `goal` / `10` / `90`), dumped from real rollouts of two 4-in-1 policies |
 | 📐 **Four-level recovery taxonomy** | **L1** Action Retry → **L2** Action Adaptation → **L3** Object State Recovery → **L4** Environmental Recovery, with increasing intervention cost |
 | 🎯 **Reproducible protocol** | Fresh ±2 cm object perturbation on every rollout; half start gripper-closed; scene sampling, perturbations and retries are all driven by `--seed` |
@@ -94,6 +94,47 @@ conda activate starvla && python -c "import flash_attn, transformers; print('ser
 ```
 
 ## 2. Data download
+
+### Curated 300
+
+[Download 300_scenes.zip](https://raw.githubusercontent.com/liulin815/LIBERO-Recovery/main/benchmark_failure/300_scenes.zip)
+(1.19 MiB). The archive is also included in this repository at
+`benchmark_failure/300_scenes.zip`. It contains **75 scenes per level**
+(L1, L2, L3 and L4) across all five suites. Each scene includes its BDDL
+file, simulator state and annotations. The 75 injected L4 scenes retain
+their original contact states, including possible object overlaps.
+
+After [environment setup](#1-environment-setup), run from the repository
+root. Extract into a separate directory to keep the subset and the full
+4,803-scene library separate.
+
+```bash
+SUBSET="$PWD/benchmark_failure/subsets/curated_300"
+python -m zipfile -e benchmark_failure/300_scenes.zip "$SUBSET"
+```
+
+The subset index is `$SUBSET/benchmark_failure/index/selection.jsonl`.
+Each row includes `scene_id`, `level`, `bddl_file` and `sim_state_file`.
+Resolve the scene file paths relative to `$SUBSET`. Raw rollout files
+referenced by `npz_path` are external.
+
+**Loader compatibility.** In 63 scenes, multiple declarations share an
+object type. If your [BDDL parser](LIBERO/libero/libero/envs/bddl_utils.py)
+uses `objects[group.pop(0)] = object_list`, replace that line locally with
+`objects.setdefault(group.pop(0), []).extend(object_list)` to retain every
+instance when restoring the saved state.
+
+Configure the launcher as described in [section 4](#4-configure-the-launcher).
+Use `--num_scenes 0` to evaluate all 300 scenes. The default samples 30.
+
+```bash
+bash examples/LIBERO/eval_files/eval_libero_custom_scene.sh \
+  --scene_dir "$SUBSET/benchmark_failure/scenes" --num_scenes 0
+```
+
+ZIP SHA-256 `705f15233aa058d823ead5854b5be0be5cb5621aa6356c65d50116ea34229152`
+
+### Full library and companion datasets
 
 ```bash
 pip install -U modelscope
