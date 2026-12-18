@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_90__LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate__episode_20261009_173231_2602_013__step0340",
+ "source": "libero_90",
+ "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+ "task": "put the red mug on the plate",
+ "episode_index": 113,
+ "episode_idx_in_task": 13,
+ "run_id": "20261009_173231_2602",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2602_000113.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate/episode_20261009_173231_2602_013",
+ "episode_length": 400,
+ "first_contact_step": 44,
+ "first_gripper_change_step": 44,
+ "step": 340,
+ "timestamp_sec": 17.0,
+ "bddl_file": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate/episode_20261009_173231_2602_013/step_0340.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate/episode_20261009_173231_2602_013",
+ "sim_state_file": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate/episode_20261009_173231_2602_013/step_0340_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  40,
+  180
+ ],
+ "level": "L3",
+ "level_reason": "红色杯子已翻倒，液体溢出，物体状态被显著改变，需先恢复杯子直立状态",
+ "level_confidence": 0.95,
+ "frame_index_in_npz": 340,
+ "vlm_model": "Qwen3VL-27B"
+}

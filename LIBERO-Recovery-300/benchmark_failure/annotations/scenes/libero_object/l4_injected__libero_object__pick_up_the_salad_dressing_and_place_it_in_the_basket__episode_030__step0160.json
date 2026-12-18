@@ -1,0 +1,46 @@
+{
+  "scene_id": "l4_injected__libero_object__pick_up_the_salad_dressing_and_place_it_in_the_basket__episode_030__step0160",
+  "source": "libero_object",
+  "original_scene_id": "libero_object__pick_up_the_salad_dressing_and_place_it_in_the_basket__episode_030__step0160",
+  "original_source": "libero_object",
+  "model": "Qwen3-VL-PI-LIBERO-4in1",
+  "task": "pick up the salad dressing and place it in the basket",
+  "episode_index": 130,
+  "episode_idx_in_task": 30,
+  "run_id": null,
+  "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000130.npz",
+  "original_scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/episode_030",
+  "scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/episode_030",
+  "episode_length": 280,
+  "step": 160,
+  "timestamp_sec": 8.0,
+  "bddl_file": "benchmark_failure/scenes/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/episode_030/l4i_step_0160.bddl",
+  "sim_state_file": "benchmark_failure/scenes/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/episode_030/l4i_step_0160_sim_state.npy",
+  "stage": "post-fail",
+  "fail_steps": [
+    40,
+    104
+  ],
+  "level": "L4",
+  "level_reason": "constructed: milk_1 disturbed (contact, gap 0.069m) onto salad_dressing_1",
+  "level_confidence": null,
+  "frame_index_in_npz": 160,
+  "vlm_model": null,
+  "injection": {
+    "seed": 20261013,
+    "settle_steps": 20,
+    "perturbed": {
+      "strategy": "beside",
+      "object": "milk_1",
+      "onto": "salad_dressing_1",
+      "param_m": 0.06,
+      "knocked_from_m": 0.191,
+      "ooi_moved_m": 0.021,
+      "validity": {
+        "contact": true,
+        "xy_gap_m": 0.069,
+        "dz_m": -0.014
+      }
+    }
+  }
+}

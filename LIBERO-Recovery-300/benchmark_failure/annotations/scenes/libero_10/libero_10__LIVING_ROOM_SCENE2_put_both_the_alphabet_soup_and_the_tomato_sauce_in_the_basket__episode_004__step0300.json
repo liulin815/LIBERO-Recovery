@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_10__LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket__episode_004__step0300",
+ "source": "libero_10",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "put both the alphabet soup and the tomato sauce in the basket",
+ "episode_index": 4,
+ "episode_idx_in_task": 4,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000004.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_004",
+ "episode_length": 520,
+ "first_contact_step": 82,
+ "first_gripper_change_step": 95,
+ "step": 300,
+ "timestamp_sec": 15.0,
+ "bddl_file": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_004/step_0300.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_004",
+ "sim_state_file": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_004/step_0300_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  8
+ ],
+ "level": "L2",
+ "level_reason": "物体位置有偏移但仍在工作区内，需调整抓取位置",
+ "level_confidence": 0.8,
+ "frame_index_in_npz": 300,
+ "vlm_model": "Qwen3VL-27B"
+}

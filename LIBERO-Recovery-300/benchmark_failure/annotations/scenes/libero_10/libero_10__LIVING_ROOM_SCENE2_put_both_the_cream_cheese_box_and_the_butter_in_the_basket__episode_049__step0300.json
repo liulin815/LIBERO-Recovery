@@ -1,0 +1,33 @@
+{
+ "scene_id": "libero_10__LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket__episode_049__step0300",
+ "source": "libero_10",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "put both the cream cheese box and the butter in the basket",
+ "episode_index": 99,
+ "episode_idx_in_task": 49,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000099.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket/episode_049",
+ "episode_length": 520,
+ "first_contact_step": 45,
+ "first_gripper_change_step": 135,
+ "step": 300,
+ "timestamp_sec": 15.0,
+ "bddl_file": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket/episode_049/step_0300.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket/episode_049",
+ "sim_state_file": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket/episode_049/step_0300_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  8,
+  48,
+  104,
+  112,
+  136,
+  160
+ ],
+ "level": "L3",
+ "level_reason": "奶油奶酪盒和黄油未放入篮子，且奶油奶酪盒已翻倒，物体状态被显著改变，需先恢复其状态",
+ "level_confidence": 0.95,
+ "frame_index_in_npz": 300,
+ "vlm_model": "Qwen3VL-27B"
+}

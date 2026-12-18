@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_90__KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet__episode_20261009_173231_2600_024__step0120",
+ "source": "libero_90",
+ "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+ "task": "put the black bowl on top of the cabinet",
+ "episode_index": 124,
+ "episode_idx_in_task": 24,
+ "run_id": "20261009_173231_2600",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2600_000124.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet/episode_20261009_173231_2600_024",
+ "episode_length": 400,
+ "first_contact_step": 64,
+ "first_gripper_change_step": 70,
+ "step": 120,
+ "timestamp_sec": 6.0,
+ "bddl_file": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet/episode_20261009_173231_2600_024/step_0120.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet/episode_20261009_173231_2600_024",
+ "sim_state_file": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet/episode_20261009_173231_2600_024/step_0120_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  24
+ ],
+ "level": "L2",
+ "level_reason": "碗的位置和姿态有偏移，但仍在工作区内且可直接操作，需调整抓取动作",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 120,
+ "vlm_model": "Qwen3VL-27B"
+}

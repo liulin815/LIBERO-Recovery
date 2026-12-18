@@ -1,0 +1,77 @@
+(define (problem libero_study_tabletop_manipulation)
+  (:domain robosuite)
+  (:language pick up the book and place it in the right compartment of the caddy)
+    (:regions
+      (black_book_1_init_region
+          (:target study_table)
+          (:ranges (
+              (-0.3779878257956682 -0.02553001751091187 -0.3579878257956682 -0.005530017510911872)
+            )
+          )
+          (:yaw_rotation (
+              (2.8529869376016346 2.8529869376016346)
+            )
+          )
+      )
+      (white_yellow_mug_1_init_region
+          (:target study_table)
+          (:ranges (
+              (-0.10468591176593965 0.0021523067334754484 -0.08468591176593966 0.02215230673347545)
+            )
+          )
+          (:yaw_rotation (
+              (-1.5707969095420409 -1.5707969095420409)
+            )
+          )
+      )
+      (desk_caddy_1_init_region
+          (:target study_table)
+          (:ranges (
+              (-0.40564694050339756 -0.14408179245583913 -0.38564694050339754 -0.12408179245583913)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (right_contain_region
+          (:target desk_caddy_1)
+      )
+      (left_contain_region
+          (:target desk_caddy_1)
+      )
+      (back_contain_region
+          (:target desk_caddy_1)
+      )
+      (front_contain_region
+          (:target desk_caddy_1)
+      )
+    )
+
+  (:fixtures
+    study_table - study_table
+    desk_caddy_1 - desk_caddy
+  )
+
+  (:objects
+    black_book_1 - black_book
+    white_yellow_mug_1 - white_yellow_mug
+  )
+
+  (:obj_of_interest
+    black_book_1
+    desk_caddy_1
+  )
+
+  (:init
+    (On black_book_1 study_table_black_book_1_init_region)
+    (On white_yellow_mug_1 study_table_white_yellow_mug_1_init_region)
+    (On desk_caddy_1 study_table_desk_caddy_1_init_region)
+  )
+
+  (:goal
+    (And (in black_book_1 desk_caddy_1_right_contain_region))
+  )
+
+)

@@ -1,0 +1,13 @@
+{
+ "ep_key": "libero_90__KITCHEN_SCENE2_put_the_middle_black_bowl_on_top_of_the_cabinet__episode_20261009_173231_2599_008",
+ "task": "put the middle black bowl on top of the cabinet",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2599_000758.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  8,
+  32
+ ],
+ "raw": "```json\n{\n    \"fail_steps\": [\n        8,\n        32\n    ]\n}\n```"
+}

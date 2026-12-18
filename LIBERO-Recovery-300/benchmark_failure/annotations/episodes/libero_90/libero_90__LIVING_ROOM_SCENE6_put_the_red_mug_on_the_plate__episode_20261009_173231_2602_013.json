@@ -1,0 +1,13 @@
+{
+ "ep_key": "libero_90__LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate__episode_20261009_173231_2602_013",
+ "task": "put the red mug on the plate",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2602_000113.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  40,
+  180
+ ],
+ "raw": "```json\n{\"fail_steps\": [40, 180]}\n```"
+}

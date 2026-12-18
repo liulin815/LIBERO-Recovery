@@ -1,0 +1,13 @@
+{
+ "ep_key": "libero_goal__open_the_middle_drawer_of_the_cabinet__episode_026",
+ "task": "open the middle drawer of the cabinet",
+ "source": "libero_goal",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000026.npz",
+ "episode_length": 300,
+ "stride": 8,
+ "fail_steps": [
+  16,
+  32
+ ],
+ "raw": "```json\n{\"fail_steps\": [16, 32]}\n```"
+}

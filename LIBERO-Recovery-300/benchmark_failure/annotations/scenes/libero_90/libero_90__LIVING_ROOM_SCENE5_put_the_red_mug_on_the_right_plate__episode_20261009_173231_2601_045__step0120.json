@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_90__LIVING_ROOM_SCENE5_put_the_red_mug_on_the_right_plate__episode_20261009_173231_2601_045__step0120",
+ "source": "libero_90",
+ "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+ "task": "put the red mug on the right plate",
+ "episode_index": 1045,
+ "episode_idx_in_task": 45,
+ "run_id": "20261009_173231_2601",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2601_001045.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE5_put_the_red_mug_on_the_right_plate/episode_20261009_173231_2601_045",
+ "episode_length": 400,
+ "first_contact_step": 37,
+ "first_gripper_change_step": 38,
+ "step": 120,
+ "timestamp_sec": 6.0,
+ "bddl_file": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE5_put_the_red_mug_on_the_right_plate/episode_20261009_173231_2601_045/step_0120.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE5_put_the_red_mug_on_the_right_plate/episode_20261009_173231_2601_045",
+ "sim_state_file": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE5_put_the_red_mug_on_the_right_plate/episode_20261009_173231_2601_045/step_0120_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  8
+ ],
+ "level": "L2",
+ "level_reason": "红色杯子位置偏移但仍在工作区内，需调整放置位置而非重复原动作",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 120,
+ "vlm_model": "Qwen3VL-27B"
+}

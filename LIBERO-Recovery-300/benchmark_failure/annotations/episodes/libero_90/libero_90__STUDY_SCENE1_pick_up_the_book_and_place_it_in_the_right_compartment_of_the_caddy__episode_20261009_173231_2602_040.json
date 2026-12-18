@@ -1,0 +1,13 @@
+{
+ "ep_key": "libero_90__STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy__episode_20261009_173231_2602_040",
+ "task": "pick up the book and place it in the right compartment of the caddy",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2602_000340.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  88,
+  144
+ ],
+ "raw": "```json\n{\"fail_steps\": [88, 144]}\n```"
+}

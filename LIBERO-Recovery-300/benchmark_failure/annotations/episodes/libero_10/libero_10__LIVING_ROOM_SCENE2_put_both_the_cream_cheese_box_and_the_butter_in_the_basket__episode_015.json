@@ -1,0 +1,17 @@
+{
+ "ep_key": "libero_10__LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket__episode_015",
+ "task": "put both the cream cheese box and the butter in the basket",
+ "source": "libero_10",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000065.npz",
+ "episode_length": 520,
+ "stride": 8,
+ "fail_steps": [
+  40,
+  80,
+  120,
+  160,
+  200,
+  240
+ ],
+ "raw": "```json\n{\n    \"fail_steps\": [\n        40,\n        80,\n        120,\n        160,\n        200,\n        240\n    ]\n}\n```"
+}

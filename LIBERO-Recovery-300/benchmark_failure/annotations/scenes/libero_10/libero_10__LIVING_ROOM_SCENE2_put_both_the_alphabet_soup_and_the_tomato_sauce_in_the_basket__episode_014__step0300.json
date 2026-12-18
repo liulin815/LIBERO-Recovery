@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_10__LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket__episode_014__step0300",
+ "source": "libero_10",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "put both the alphabet soup and the tomato sauce in the basket",
+ "episode_index": 14,
+ "episode_idx_in_task": 14,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000014.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_014",
+ "episode_length": 520,
+ "first_contact_step": 73,
+ "first_gripper_change_step": 87,
+ "step": 300,
+ "timestamp_sec": 15.0,
+ "bddl_file": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_014/step_0300.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_014",
+ "sim_state_file": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket/episode_014/step_0300_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  48,
+  168
+ ],
+ "level": "L1",
+ "level_reason": "机械臂正在抓取字母汤罐头，但尚未完成放入篮子的动作。当前状态未发生实质性改变，只需重新尝试将字母汤罐头放入篮子即可。",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 300,
+ "vlm_model": "Qwen3VL-27B"
+}

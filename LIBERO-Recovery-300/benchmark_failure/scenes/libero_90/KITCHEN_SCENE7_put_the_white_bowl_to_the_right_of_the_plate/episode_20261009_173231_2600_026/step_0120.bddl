@@ -1,0 +1,71 @@
+(define (problem libero_kitchen_tabletop_manipulation)
+  (:domain robosuite)
+  (:language put the white bowl to the right of the plate)
+    (:regions
+      (white_bowl_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.002677216481937799 -0.1747548252345462 0.017322783518062202 -0.15475482523454617)
+            )
+          )
+          (:yaw_rotation (
+              (1.2701797662090293 1.2701797662090293)
+            )
+          )
+      )
+      (plate_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (0.0022157986063790665 -0.019099524374139077 0.022215798606379067 0.0009004756258609234)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707962463648597 1.5707962463648597)
+            )
+          )
+      )
+      (microwave_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.01707126743134324 -0.26483756634158906 0.002928732568656762 -0.24483756634158904)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (top_side
+          (:target microwave_1)
+      )
+      (heating_region
+          (:target microwave_1)
+      )
+    )
+
+  (:fixtures
+    kitchen_table - kitchen_table
+    microwave_1 - microwave
+  )
+
+  (:objects
+    white_bowl_1 - white_bowl
+    plate_1 - plate
+  )
+
+  (:obj_of_interest
+    white_bowl_1
+    plate_1
+  )
+
+  (:init
+    (On white_bowl_1 kitchen_table_white_bowl_1_init_region)
+    (On plate_1 kitchen_table_plate_1_init_region)
+    (On microwave_1 kitchen_table_microwave_1_init_region)
+  )
+
+  (:goal
+    (And (on white_bowl_1 kitchen_table_plate_right_region))
+  )
+
+)

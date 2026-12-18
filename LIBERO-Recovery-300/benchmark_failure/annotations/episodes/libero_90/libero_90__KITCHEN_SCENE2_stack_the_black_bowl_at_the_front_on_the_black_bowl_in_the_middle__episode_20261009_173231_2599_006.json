@@ -1,0 +1,14 @@
+{
+ "ep_key": "libero_90__KITCHEN_SCENE2_stack_the_black_bowl_at_the_front_on_the_black_bowl_in_the_middle__episode_20261009_173231_2599_006",
+ "task": "stack the black bowl at the front on the black bowl in the middle",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2599_000806.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  40,
+  80,
+  120
+ ],
+ "raw": "{\"fail_steps\": [40, 80, 120]}"
+}

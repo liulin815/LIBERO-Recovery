@@ -1,0 +1,64 @@
+(define (problem libero_kitchen_tabletop_manipulation)
+  (:domain robosuite)
+  (:language put the moka pot on the stove)
+    (:regions
+      (chefmate_8_frypan_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.08469873738232438 -0.2465674509924402 -0.06469873738232439 -0.2265674509924402)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707969774678427 1.5707969774678427)
+            )
+          )
+      )
+      (moka_pot_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (0.14334267187698707 0.049826756425515976 0.1633426718769871 0.06982675642551597)
+            )
+          )
+          (:yaw_rotation (
+              (1.0965033490803244 1.0965033490803244)
+            )
+          )
+      )
+      (flat_stove_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.20540465154653367 0.1977028082662401 -0.18540465154653366 0.2177028082662401)
+            )
+          )
+      )
+      (cook_region
+          (:target flat_stove_1)
+      )
+    )
+
+  (:fixtures
+    kitchen_table - kitchen_table
+    flat_stove_1 - flat_stove
+  )
+
+  (:objects
+    chefmate_8_frypan_1 - chefmate_8_frypan
+    moka_pot_1 - moka_pot
+  )
+
+  (:obj_of_interest
+    moka_pot_1
+    flat_stove_1
+  )
+
+  (:init
+    (On chefmate_8_frypan_1 kitchen_table_chefmate_8_frypan_1_init_region)
+    (On moka_pot_1 kitchen_table_moka_pot_1_init_region)
+    (On flat_stove_1 kitchen_table_flat_stove_1_init_region)
+  )
+
+  (:goal
+    (And (on moka_pot_1 flat_stove_1_cook_region))
+  )
+
+)

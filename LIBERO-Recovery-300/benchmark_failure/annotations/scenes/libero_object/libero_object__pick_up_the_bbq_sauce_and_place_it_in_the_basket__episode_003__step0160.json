@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_object__pick_up_the_bbq_sauce_and_place_it_in_the_basket__episode_003__step0160",
+ "source": "libero_object",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "pick up the bbq sauce and place it in the basket",
+ "episode_index": 153,
+ "episode_idx_in_task": 3,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000153.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket/episode_003",
+ "episode_length": 280,
+ "first_contact_step": 70,
+ "first_gripper_change_step": 70,
+ "step": 160,
+ "timestamp_sec": 8.0,
+ "bddl_file": "benchmark_failure/scenes/libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket/episode_003/step_0160.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket/episode_003",
+ "sim_state_file": "benchmark_failure/scenes/libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket/episode_003/step_0160_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  48,
+  112
+ ],
+ "level": "L3",
+ "level_reason": "bbq sauce 已掉落且翻倒，必须先恢复其状态才能继续任务",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 160,
+ "vlm_model": "Qwen3VL-27B"
+}

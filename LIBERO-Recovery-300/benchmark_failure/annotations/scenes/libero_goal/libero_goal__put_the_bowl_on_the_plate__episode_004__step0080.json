@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_goal__put_the_bowl_on_the_plate__episode_004__step0080",
+ "source": "libero_goal",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "put the bowl on the plate",
+ "episode_index": 404,
+ "episode_idx_in_task": 4,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000404.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_goal/put_the_bowl_on_the_plate/episode_004",
+ "episode_length": 300,
+ "first_contact_step": 98,
+ "first_gripper_change_step": 47,
+ "step": 80,
+ "timestamp_sec": 4.0,
+ "bddl_file": "benchmark_failure/scenes/libero_goal/put_the_bowl_on_the_plate/episode_004/step_0080.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_goal/put_the_bowl_on_the_plate/episode_004",
+ "sim_state_file": "benchmark_failure/scenes/libero_goal/put_the_bowl_on_the_plate/episode_004/step_0080_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  40,
+  104
+ ],
+ "level": "L2",
+ "level_reason": "bowl position offset from plate center, needs adapted placement",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 80,
+ "vlm_model": "Qwen3VL-27B"
+}

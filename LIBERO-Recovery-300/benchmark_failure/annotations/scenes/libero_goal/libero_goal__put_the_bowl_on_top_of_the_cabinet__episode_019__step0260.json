@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_goal__put_the_bowl_on_top_of_the_cabinet__episode_019__step0260",
+ "source": "libero_goal",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "put the bowl on top of the cabinet",
+ "episode_index": 219,
+ "episode_idx_in_task": 19,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000219.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_goal/put_the_bowl_on_top_of_the_cabinet/episode_019",
+ "episode_length": 300,
+ "first_contact_step": 41,
+ "first_gripper_change_step": 39,
+ "step": 260,
+ "timestamp_sec": 13.0,
+ "bddl_file": "benchmark_failure/scenes/libero_goal/put_the_bowl_on_top_of_the_cabinet/episode_019/step_0260.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_goal/put_the_bowl_on_top_of_the_cabinet/episode_019",
+ "sim_state_file": "benchmark_failure/scenes/libero_goal/put_the_bowl_on_top_of_the_cabinet/episode_019/step_0260_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  40,
+  180
+ ],
+ "level": "L2",
+ "level_reason": "bowl position slightly offset from cabinet, requiring adjusted placement rather than simple retry",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 260,
+ "vlm_model": "Qwen3VL-27B"
+}

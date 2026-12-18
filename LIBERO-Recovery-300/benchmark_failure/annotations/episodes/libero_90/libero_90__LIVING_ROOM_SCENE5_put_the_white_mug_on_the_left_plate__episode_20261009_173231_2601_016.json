@@ -1,0 +1,12 @@
+{
+ "ep_key": "libero_90__LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate__episode_20261009_173231_2601_016",
+ "task": "put the white mug on the left plate",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2601_001066.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  0
+ ],
+ "raw": "```json\n{\n    \"fail_steps\": [\n        0\n    ]\n}\n```"
+}

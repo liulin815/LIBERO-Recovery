@@ -1,0 +1,12 @@
+{
+ "ep_key": "libero_90__KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove__episode_20261009_173231_2600_011",
+ "task": "put the right moka pot on the stove",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2600_000761.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  16
+ ],
+ "raw": "```json\n{\n  \"fail_steps\": [\n    16\n  ]\n}\n```"
+}

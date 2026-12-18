@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_90__STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf__episode_20261009_173231_2602_025__step0340",
+ "source": "libero_90",
+ "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+ "task": "pick up the book on the left and place it on top of the shelf",
+ "episode_index": 925,
+ "episode_idx_in_task": 25,
+ "run_id": "20261009_173231_2602",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2602_000925.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_90/STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf/episode_20261009_173231_2602_025",
+ "episode_length": 400,
+ "first_contact_step": 58,
+ "first_gripper_change_step": 69,
+ "step": 340,
+ "timestamp_sec": 17.0,
+ "bddl_file": "benchmark_failure/scenes/libero_90/STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf/episode_20261009_173231_2602_025/step_0340.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_90/STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf/episode_20261009_173231_2602_025",
+ "sim_state_file": "benchmark_failure/scenes/libero_90/STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf/episode_20261009_173231_2602_025/step_0340_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  16
+ ],
+ "level": "L2",
+ "level_reason": "机械臂未成功抓取左侧书本，书本位置有偏移但仍在工作区内，需调整抓取位置和姿态",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 340,
+ "vlm_model": "Qwen3VL-27B"
+}

@@ -1,0 +1,79 @@
+(define (problem libero_living_room_tabletop_manipulation)
+  (:domain robosuite)
+  (:language put the white mug on the plate and put the chocolate pudding to the right of the plate)
+    (:regions
+      (porcelain_mug_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.08547477814410771 -0.04338506604589217 -0.06547477814410772 -0.023385066045892168)
+            )
+          )
+          (:yaw_rotation (
+              (-1.6368263430467962 -1.6368263430467962)
+            )
+          )
+      )
+      (red_coffee_mug_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.2306494022042529 0.01066816181475755 -0.21064940220425288 0.030668161814757552)
+            )
+          )
+          (:yaw_rotation (
+              (-1.570795472073627 -1.570795472073627)
+            )
+          )
+      )
+      (plate_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (0.13903099319270543 -0.004295140235991836 0.15903099319270544 0.015704859764008164)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707962748772126 1.5707962748772126)
+            )
+          )
+      )
+      (chocolate_pudding_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.04966860483429668 0.10704305614696939 -0.029668604834296675 0.1270430561469694)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+    )
+
+  (:fixtures
+    living_room_table - living_room_table
+  )
+
+  (:objects
+    porcelain_mug_1 - porcelain_mug
+    red_coffee_mug_1 - red_coffee_mug
+    plate_1 - plate
+    chocolate_pudding_1 - chocolate_pudding
+  )
+
+  (:obj_of_interest
+    plate_1
+    chocolate_pudding_1
+    porcelain_mug_1
+  )
+
+  (:init
+    (On porcelain_mug_1 living_room_table_porcelain_mug_1_init_region)
+    (On red_coffee_mug_1 living_room_table_red_coffee_mug_1_init_region)
+    (On plate_1 living_room_table_plate_1_init_region)
+    (On chocolate_pudding_1 living_room_table_chocolate_pudding_1_init_region)
+  )
+
+  (:goal
+    (And (on porcelain_mug_1 plate_1) (on chocolate_pudding_1 living_room_table_plate_right_region))
+  )
+
+)

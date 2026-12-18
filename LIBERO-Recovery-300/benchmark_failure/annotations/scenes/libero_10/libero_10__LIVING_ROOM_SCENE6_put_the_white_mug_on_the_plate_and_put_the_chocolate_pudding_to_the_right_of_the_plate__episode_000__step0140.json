@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_10__LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate__episode_000__step0140",
+ "source": "libero_10",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+ "episode_index": 300,
+ "episode_idx_in_task": 0,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000300.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate/episode_000",
+ "episode_length": 520,
+ "first_contact_step": 72,
+ "first_gripper_change_step": 62,
+ "step": 140,
+ "timestamp_sec": 7.0,
+ "bddl_file": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate/episode_000/step_0140.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate/episode_000",
+ "sim_state_file": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate/episode_000/step_0140_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  80
+ ],
+ "level": "L2",
+ "level_reason": "机械臂抓取了白色杯子，但未放置在盘子上，杯子位置偏移需调整放置动作",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 140,
+ "vlm_model": "Qwen3VL-27B"
+}

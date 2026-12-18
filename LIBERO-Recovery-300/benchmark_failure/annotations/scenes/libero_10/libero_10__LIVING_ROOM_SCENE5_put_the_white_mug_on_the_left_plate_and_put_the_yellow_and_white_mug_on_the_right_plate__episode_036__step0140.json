@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_10__LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate__episode_036__step0140",
+ "source": "libero_10",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+ "episode_index": 236,
+ "episode_idx_in_task": 36,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000236.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate/episode_036",
+ "episode_length": 520,
+ "first_contact_step": 68,
+ "first_gripper_change_step": 70,
+ "step": 140,
+ "timestamp_sec": 7.0,
+ "bddl_file": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate/episode_036/step_0140.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate/episode_036",
+ "sim_state_file": "benchmark_failure/scenes/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate/episode_036/step_0140_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  16
+ ],
+ "level": "L2",
+ "level_reason": "机械臂抓取白色杯子时位置偏移，未正确放置到左侧盘子，需调整动作参数重新放置",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 140,
+ "vlm_model": "Qwen3VL-27B"
+}

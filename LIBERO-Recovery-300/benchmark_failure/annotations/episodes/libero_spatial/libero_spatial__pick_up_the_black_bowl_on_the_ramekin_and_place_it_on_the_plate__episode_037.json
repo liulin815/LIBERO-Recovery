@@ -1,0 +1,12 @@
+{
+ "ep_key": "libero_spatial__pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate__episode_037",
+ "task": "pick up the black bowl on the ramekin and place it on the plate",
+ "source": "libero_spatial",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_spatial/libero_goal/raw/episode_000287.npz",
+ "episode_length": 220,
+ "stride": 8,
+ "fail_steps": [
+  16
+ ],
+ "raw": "```json\n{\n    \"fail_steps\": [\n        16\n    ]\n}\n```"
+}

@@ -1,0 +1,24 @@
+{
+ "ep_key": "libero_90__KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug__episode_20261009_173231_2600_004",
+ "task": "put the yellow and white mug to the front of the white mug",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2600_000554.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  40,
+  48,
+  64,
+  80,
+  104,
+  120,
+  128,
+  136,
+  144,
+  152,
+  160,
+  168,
+  176
+ ],
+ "raw": "```json\n{\n  \"fail_steps\": [\n    40,\n    48,\n    64,\n    80,\n    104,\n    120,\n    128,\n    136,\n    144,\n    152,\n    160,\n    168,\n    176\n  ]\n}\n```"
+}

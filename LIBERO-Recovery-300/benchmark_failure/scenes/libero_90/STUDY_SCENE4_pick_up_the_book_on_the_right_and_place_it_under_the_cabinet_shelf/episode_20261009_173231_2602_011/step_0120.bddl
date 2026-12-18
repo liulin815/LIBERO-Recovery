@@ -1,0 +1,83 @@
+(define (problem libero_study_tabletop_manipulation)
+  (:domain robosuite)
+  (:language pick up the book on the right and place it under the cabinet shelf)
+    (:regions
+      (black_book_1_init_region
+          (:target study_table)
+          (:ranges (
+              (-0.16519367741392985 -0.15945244852474152 -0.14519367741392983 -0.1394524485247415)
+            )
+          )
+          (:yaw_rotation (
+              (-1.988799599549007 -1.988799599549007)
+            )
+          )
+      )
+      (yellow_book_1_init_region
+          (:target study_table)
+          (:ranges (
+              (-0.2309446316626528 0.17195026649456208 -0.2109446316626528 0.1919502664945621)
+            )
+          )
+          (:yaw_rotation (
+              (-2.022419639891049 -2.022419639891049)
+            )
+          )
+      )
+      (yellow_book_2_init_region
+          (:target study_table)
+          (:ranges (
+              (-0.2692601797492639 -0.2670523249710679 -0.2492601797492639 -0.24705232497106788)
+            )
+          )
+          (:yaw_rotation (
+              (-2.270376818599888 -2.270376818599888)
+            )
+          )
+      )
+      (wooden_two_layer_shelf_1_init_region
+          (:target study_table)
+          (:ranges (
+              (-0.20306186879080054 0.26842507417198547 -0.18306186879080052 0.2884250741719855)
+            )
+          )
+      )
+      (top_side
+          (:target wooden_two_layer_shelf_1)
+      )
+      (top_region
+          (:target wooden_two_layer_shelf_1)
+      )
+      (bottom_region
+          (:target wooden_two_layer_shelf_1)
+      )
+    )
+
+  (:fixtures
+    study_table - study_table
+    wooden_two_layer_shelf_1 - wooden_two_layer_shelf
+  )
+
+  (:objects
+    black_book_1 - black_book
+    yellow_book_1 - yellow_book
+    yellow_book_2 - yellow_book
+  )
+
+  (:obj_of_interest
+    yellow_book_1
+    wooden_two_layer_shelf_1
+  )
+
+  (:init
+    (On black_book_1 study_table_black_book_1_init_region)
+    (On yellow_book_1 study_table_yellow_book_1_init_region)
+    (On yellow_book_2 study_table_yellow_book_2_init_region)
+    (On wooden_two_layer_shelf_1 study_table_wooden_two_layer_shelf_1_init_region)
+  )
+
+  (:goal
+    (And (in yellow_book_1 wooden_two_layer_shelf_1_bottom_region))
+  )
+
+)

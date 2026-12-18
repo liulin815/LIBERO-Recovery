@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_90__LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray__episode_20261009_173231_2601_010__step0120",
+ "source": "libero_90",
+ "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+ "task": "stack the right bowl on the left bowl and place them in the tray",
+ "episode_index": 910,
+ "episode_idx_in_task": 10,
+ "run_id": "20261009_173231_2601",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2601_000910.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray/episode_20261009_173231_2601_010",
+ "episode_length": 400,
+ "first_contact_step": 37,
+ "first_gripper_change_step": 42,
+ "step": 120,
+ "timestamp_sec": 6.0,
+ "bddl_file": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray/episode_20261009_173231_2601_010/step_0120.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray/episode_20261009_173231_2601_010",
+ "sim_state_file": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray/episode_20261009_173231_2601_010/step_0120_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  40,
+  88
+ ],
+ "level": "L3",
+ "level_reason": "bowl 已掉落且位置偏离，需先恢复碗的正确堆叠状态",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 120,
+ "vlm_model": "Qwen3VL-27B"
+}

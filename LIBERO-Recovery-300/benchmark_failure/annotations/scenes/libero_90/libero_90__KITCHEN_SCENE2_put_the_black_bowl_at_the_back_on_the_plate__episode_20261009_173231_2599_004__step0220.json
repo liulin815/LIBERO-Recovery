@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_90__KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate__episode_20261009_173231_2599_004__step0220",
+ "source": "libero_90",
+ "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+ "task": "put the black bowl at the back on the plate",
+ "episode_index": 604,
+ "episode_idx_in_task": 4,
+ "run_id": "20261009_173231_2599",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2599_000604.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate/episode_20261009_173231_2599_004",
+ "episode_length": 400,
+ "first_contact_step": 41,
+ "first_gripper_change_step": 45,
+ "step": 220,
+ "timestamp_sec": 11.0,
+ "bddl_file": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate/episode_20261009_173231_2599_004/step_0220.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate/episode_20261009_173231_2599_004",
+ "sim_state_file": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate/episode_20261009_173231_2599_004/step_0220_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  40
+ ],
+ "level": "L1",
+ "level_reason": "机械臂未抓取到目标碗，但所有物体位置未变，可重试原动作",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 220,
+ "vlm_model": "Qwen3VL-27B"
+}

@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_object__pick_up_the_butter_and_place_it_in_the_basket__episode_033__step0160",
+ "source": "libero_object",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "pick up the butter and place it in the basket",
+ "episode_index": 333,
+ "episode_idx_in_task": 33,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000333.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_butter_and_place_it_in_the_basket/episode_033",
+ "episode_length": 280,
+ "first_contact_step": 62,
+ "first_gripper_change_step": 62,
+ "step": 160,
+ "timestamp_sec": 8.0,
+ "bddl_file": "benchmark_failure/scenes/libero_object/pick_up_the_butter_and_place_it_in_the_basket/episode_033/step_0160.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_butter_and_place_it_in_the_basket/episode_033",
+ "sim_state_file": "benchmark_failure/scenes/libero_object/pick_up_the_butter_and_place_it_in_the_basket/episode_033/step_0160_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  64
+ ],
+ "level": "L2",
+ "level_reason": "机械臂未抓取到butter（棕色瓶状物体），物体位置有偏移但仍在工作区内，需调整抓取位置而非简单重试",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 160,
+ "vlm_model": "Qwen3VL-27B"
+}

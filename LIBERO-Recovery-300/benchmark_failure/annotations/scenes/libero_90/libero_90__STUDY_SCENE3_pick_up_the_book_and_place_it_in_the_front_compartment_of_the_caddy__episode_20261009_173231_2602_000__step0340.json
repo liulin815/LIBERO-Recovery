@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_90__STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy__episode_20261009_173231_2602_000__step0340",
+ "source": "libero_90",
+ "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+ "task": "pick up the book and place it in the front compartment of the caddy",
+ "episode_index": 600,
+ "episode_idx_in_task": 0,
+ "run_id": "20261009_173231_2602",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2602_000600.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy/episode_20261009_173231_2602_000",
+ "episode_length": 400,
+ "first_contact_step": 57,
+ "first_gripper_change_step": 60,
+ "step": 340,
+ "timestamp_sec": 17.0,
+ "bddl_file": "benchmark_failure/scenes/libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy/episode_20261009_173231_2602_000/step_0340.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy/episode_20261009_173231_2602_000",
+ "sim_state_file": "benchmark_failure/scenes/libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy/episode_20261009_173231_2602_000/step_0340_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  40,
+  120
+ ],
+ "level": "L3",
+ "level_reason": "书未被放入托架，任务相关物体（书）状态未达成目标构型，需先恢复物体位置",
+ "level_confidence": 0.8,
+ "frame_index_in_npz": 340,
+ "vlm_model": "Qwen3VL-27B"
+}

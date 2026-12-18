@@ -1,0 +1,95 @@
+(define (problem libero_living_room_tabletop_manipulation)
+  (:domain robosuite)
+  (:language stack the right bowl on the left bowl and place them in the tray)
+    (:regions
+      (akita_black_bowl_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.12557777425731903 -0.19826216364739524 -0.10557777425731904 -0.17826216364739522)
+            )
+          )
+          (:yaw_rotation (
+              (1.6430988798432542 1.6430988798432542)
+            )
+          )
+      )
+      (akita_black_bowl_2_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.08363974426892702 -0.18875387331307275 -0.06363974426892703 -0.16875387331307273)
+            )
+          )
+          (:yaw_rotation (
+              (1.791886546601769 1.791886546601769)
+            )
+          )
+      )
+      (new_salad_dressing_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.2622282910839573 -0.1198875692871574 -0.24222829108395727 -0.0998875692871574)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963503953115 1.5707963503953115)
+            )
+          )
+      )
+      (chocolate_pudding_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (0.08823060701682726 -0.20106280423524212 0.10823060701682725 -0.1810628042352421)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (wooden_tray_1_init_region
+          (:target living_room_table)
+          (:ranges (
+              (-0.01870050676348597 0.2543309525856197 0.0012994932365140294 0.27433095258561974)
+            )
+          )
+          (:yaw_rotation (
+              (-3.1415863866409723 -3.1415863866409723)
+            )
+          )
+      )
+      (contain_region
+          (:target wooden_tray_1)
+      )
+    )
+
+  (:fixtures
+    living_room_table - living_room_table
+  )
+
+  (:objects
+    akita_black_bowl_1 - akita_black_bowl
+    akita_black_bowl_2 - akita_black_bowl
+    new_salad_dressing_1 - new_salad_dressing
+    chocolate_pudding_1 - chocolate_pudding
+    wooden_tray_1 - wooden_tray
+  )
+
+  (:obj_of_interest
+    akita_black_bowl_1
+    akita_black_bowl_2
+    wooden_tray_1
+  )
+
+  (:init
+    (On akita_black_bowl_1 living_room_table_akita_black_bowl_1_init_region)
+    (On akita_black_bowl_2 living_room_table_akita_black_bowl_2_init_region)
+    (On new_salad_dressing_1 living_room_table_new_salad_dressing_1_init_region)
+    (On chocolate_pudding_1 living_room_table_chocolate_pudding_1_init_region)
+    (On wooden_tray_1 living_room_table_wooden_tray_1_init_region)
+  )
+
+  (:goal
+    (And (on akita_black_bowl_2 akita_black_bowl_1) (in akita_black_bowl_1 wooden_tray_1_contain_region))
+  )
+
+)

@@ -1,0 +1,118 @@
+(define (problem libero_kitchen_tabletop_manipulation)
+  (:domain robosuite)
+  (:language turn on the stove and put the frying pan on it)
+    (:regions
+      (white_bowl_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.2045468071853914 0.1339217476033219 -0.18454680718539138 0.15392174760332192)
+            )
+          )
+          (:yaw_rotation (
+              (1.570796320533042 1.570796320533042)
+            )
+          )
+      )
+      (chefmate_8_frypan_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (0.06036741358852083 0.2216856612440796 0.08036741358852083 0.2416856612440796)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707969774678427 1.5707969774678427)
+            )
+          )
+      )
+      (flat_stove_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.20641540007758122 0.2960747807220875 -0.1864154000775812 0.3160747807220875)
+            )
+          )
+      )
+      (wooden_two_layer_shelf_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.01950201544899304 -0.2579890216507175 0.0004979845510069605 -0.23798902165071753)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (flat_stove_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.21000000000000002 0.29 -0.19 0.31)
+            )
+          )
+      )
+      (wooden_two_layer_shelf_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.01 -0.26 0.01 -0.24)
+            )
+          )
+          (:yaw_rotation (
+              (3.141592653589793 3.141592653589793)
+            )
+          )
+      )
+      (frypan_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (0.025 -0.025 0.07500000000000001 0.025)
+            )
+          )
+      )
+      (white_bowl_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.175 0.07500000000000001 -0.125 0.125)
+            )
+          )
+      )
+      (cook_region
+          (:target flat_stove_1)
+      )
+      (top_side
+          (:target wooden_two_layer_shelf_1)
+      )
+      (top_region
+          (:target wooden_two_layer_shelf_1)
+      )
+      (bottom_region
+          (:target wooden_two_layer_shelf_1)
+      )
+    )
+
+  (:fixtures
+    kitchen_table - kitchen_table
+    flat_stove_1 - flat_stove
+    wooden_two_layer_shelf_1 - wooden_two_layer_shelf
+  )
+
+  (:objects
+    white_bowl_1 - white_bowl
+    chefmate_8_frypan_1 - chefmate_8_frypan
+  )
+
+  (:obj_of_interest
+    flat_stove_1
+    chefmate_8_frypan_1
+  )
+
+  (:init
+    (On white_bowl_1 kitchen_table_white_bowl_1_init_region)
+    (On chefmate_8_frypan_1 kitchen_table_chefmate_8_frypan_1_init_region)
+    (On flat_stove_1 kitchen_table_flat_stove_1_init_region)
+    (On wooden_two_layer_shelf_1 kitchen_table_wooden_two_layer_shelf_1_init_region)
+  )
+
+  (:goal
+    (And (turnon flat_stove_1) (on chefmate_8_frypan_1 flat_stove_1_cook_region))
+  )
+
+)

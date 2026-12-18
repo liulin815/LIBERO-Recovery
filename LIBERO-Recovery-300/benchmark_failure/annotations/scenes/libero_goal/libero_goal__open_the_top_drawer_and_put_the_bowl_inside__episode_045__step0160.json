@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_goal__open_the_top_drawer_and_put_the_bowl_inside__episode_045__step0160",
+ "source": "libero_goal",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "open the top drawer and put the bowl inside",
+ "episode_index": 195,
+ "episode_idx_in_task": 45,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000195.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_045",
+ "episode_length": 300,
+ "first_contact_step": 41,
+ "first_gripper_change_step": null,
+ "step": 160,
+ "timestamp_sec": 8.0,
+ "bddl_file": "benchmark_failure/scenes/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_045/step_0160.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_045",
+ "sim_state_file": "benchmark_failure/scenes/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_045/step_0160_sim_state.npy",
+ "stage": "mid-fail",
+ "fail_steps": [
+  40,
+  180
+ ],
+ "level": "L2",
+ "level_reason": "抽屉未完全打开且位置偏移，需调整动作参数重新尝试打开",
+ "level_confidence": 0.85,
+ "frame_index_in_npz": 160,
+ "vlm_model": "Qwen3VL-27B"
+}

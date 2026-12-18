@@ -1,0 +1,31 @@
+{
+ "ep_key": "libero_90__LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray__episode_20261009_173231_2601_048",
+ "task": "pick up the alphabet soup and put it in the tray",
+ "source": "libero_90",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2601_000498.npz",
+ "episode_length": 400,
+ "stride": 8,
+ "fail_steps": [
+  8,
+  24,
+  40,
+  56,
+  72,
+  88,
+  104,
+  120,
+  136,
+  152,
+  168,
+  184,
+  200,
+  216,
+  232,
+  248,
+  264,
+  280,
+  296,
+  312
+ ],
+ "raw": "```json\n{\n    \"fail_steps\": [\n        8,\n        24,\n        40,\n        56,\n        72,\n        88,\n        104,\n        120,\n        136,\n        152,\n        168,\n        184,\n        200,\n        216,\n        232,\n        248,\n        264,\n        280,\n        296,\n        312\n    ]\n}\n```"
+}

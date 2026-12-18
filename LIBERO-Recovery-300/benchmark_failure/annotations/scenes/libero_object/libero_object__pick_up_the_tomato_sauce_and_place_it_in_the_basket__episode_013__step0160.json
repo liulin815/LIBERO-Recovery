@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_object__pick_up_the_tomato_sauce_and_place_it_in_the_basket__episode_013__step0160",
+ "source": "libero_object",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "pick up the tomato sauce and place it in the basket",
+ "episode_index": 263,
+ "episode_idx_in_task": 13,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000263.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket/episode_013",
+ "episode_length": 280,
+ "first_contact_step": 85,
+ "first_gripper_change_step": 79,
+ "step": 160,
+ "timestamp_sec": 8.0,
+ "bddl_file": "benchmark_failure/scenes/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket/episode_013/step_0160.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket/episode_013",
+ "sim_state_file": "benchmark_failure/scenes/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket/episode_013/step_0160_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  16
+ ],
+ "level": "L1",
+ "level_reason": "机械臂已成功抓取番茄酱，但未放入篮子，物体位置和姿态未发生显著变化，重新执行放置动作即可。",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 160,
+ "vlm_model": "Qwen3VL-27B"
+}

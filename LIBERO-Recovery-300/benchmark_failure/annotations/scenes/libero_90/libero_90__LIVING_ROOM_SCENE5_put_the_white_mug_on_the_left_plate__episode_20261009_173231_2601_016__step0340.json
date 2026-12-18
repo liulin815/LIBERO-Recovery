@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_90__LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate__episode_20261009_173231_2601_016__step0340",
+ "source": "libero_90",
+ "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+ "task": "put the white mug on the left plate",
+ "episode_index": 1066,
+ "episode_idx_in_task": 16,
+ "run_id": "20261009_173231_2601",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2601_001066.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate/episode_20261009_173231_2601_016",
+ "episode_length": 400,
+ "first_contact_step": 36,
+ "first_gripper_change_step": 37,
+ "step": 340,
+ "timestamp_sec": 17.0,
+ "bddl_file": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate/episode_20261009_173231_2601_016/step_0340.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate/episode_20261009_173231_2601_016",
+ "sim_state_file": "benchmark_failure/scenes/libero_90/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate/episode_20261009_173231_2601_016/step_0340_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  0
+ ],
+ "level": "L2",
+ "level_reason": "白色杯子位置偏移未在目标盘子上，但仍在工作区且可直接调整抓取位置继续放置",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 340,
+ "vlm_model": "Qwen3VL-27B"
+}

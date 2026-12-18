@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_10__STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy__episode_019__step0440",
+ "source": "libero_10",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "pick up the book and place it in the back compartment of the caddy",
+ "episode_index": 269,
+ "episode_idx_in_task": 19,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000269.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy/episode_019",
+ "episode_length": 520,
+ "first_contact_step": 77,
+ "first_gripper_change_step": 70,
+ "step": 440,
+ "timestamp_sec": 22.0,
+ "bddl_file": "benchmark_failure/scenes/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy/episode_019/step_0440.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy/episode_019",
+ "sim_state_file": "benchmark_failure/scenes/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy/episode_019/step_0440_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  48
+ ],
+ "level": "L1",
+ "level_reason": "机械臂仍保持抓取书本的姿态，书本未掉落或移位，任务构型未实质改变，重新执行抓取放置动作即可",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 440,
+ "vlm_model": "Qwen3VL-27B"
+}

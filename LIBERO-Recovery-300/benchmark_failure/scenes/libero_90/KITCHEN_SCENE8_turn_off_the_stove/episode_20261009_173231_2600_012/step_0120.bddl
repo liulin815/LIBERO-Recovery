@@ -1,0 +1,63 @@
+(define (problem libero_kitchen_tabletop_manipulation)
+  (:domain robosuite)
+  (:language turn off the stove)
+    (:regions
+      (moka_pot_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.04195746893673409 0.22041599585662144 -0.021957468936734087 0.24041599585662146)
+            )
+          )
+          (:yaw_rotation (
+              (-3.1415926529271054 -3.1415926529271054)
+            )
+          )
+      )
+      (moka_pot_2_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (0.030166251211887644 0.03108388463080617 0.05016625121188765 0.051083884630806174)
+            )
+          )
+          (:yaw_rotation (
+              (-3.1415926529271054 -3.1415926529271054)
+            )
+          )
+      )
+      (flat_stove_1_init_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.20685147229676287 -0.20518529807477032 -0.18685147229676285 -0.1851852980747703)
+            )
+          )
+      )
+      (cook_region
+          (:target flat_stove_1)
+      )
+    )
+
+  (:fixtures
+    kitchen_table - kitchen_table
+    flat_stove_1 - flat_stove
+  )
+
+  (:objects
+    moka_pot_1 - moka_pot
+    moka_pot_2 - moka_pot
+  )
+
+  (:obj_of_interest
+    flat_stove_1
+  )
+
+  (:init
+    (On moka_pot_1 kitchen_table_moka_pot_1_init_region)
+    (On moka_pot_2 kitchen_table_moka_pot_2_init_region)
+    (On flat_stove_1 kitchen_table_flat_stove_1_init_region)
+  )
+
+  (:goal
+    (And (turnoff flat_stove_1))
+  )
+
+)

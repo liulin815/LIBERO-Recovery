@@ -1,0 +1,33 @@
+{
+ "ep_key": "libero_object__pick_up_the_salad_dressing_and_place_it_in_the_basket__episode_002",
+ "task": "pick up the salad dressing and place it in the basket",
+ "source": "libero_object",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000102.npz",
+ "episode_length": 280,
+ "stride": 8,
+ "fail_steps": [
+  8,
+  32,
+  40,
+  48,
+  56,
+  64,
+  72,
+  80,
+  88,
+  96,
+  104,
+  112,
+  120,
+  128,
+  136,
+  144,
+  152,
+  160,
+  168,
+  176,
+  184,
+  192
+ ],
+ "raw": "```json\n{\n    \"fail_steps\": [\n        8,\n        32,\n        40,\n        48,\n        56,\n        64,\n        72,\n        80,\n        88,\n        96,\n        104,\n        112,\n        120,\n        128,\n        136,\n        144,\n        152,\n        160,\n        168,\n        176,\n        184,\n        192\n    ]\n}\n```"
+}

@@ -1,0 +1,13 @@
+{
+ "ep_key": "libero_10__KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it__episode_005",
+ "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "source": "libero_10",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_10/libero_goal/raw/episode_000155.npz",
+ "episode_length": 520,
+ "stride": 8,
+ "fail_steps": [
+  40,
+  152
+ ],
+ "raw": "```json\n{\n  \"fail_steps\": [\n    40,\n    152\n  ]\n}\n```"
+}

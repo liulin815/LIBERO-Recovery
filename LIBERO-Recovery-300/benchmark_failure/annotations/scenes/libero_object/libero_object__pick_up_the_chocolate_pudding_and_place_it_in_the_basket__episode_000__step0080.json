@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_object__pick_up_the_chocolate_pudding_and_place_it_in_the_basket__episode_000__step0080",
+ "source": "libero_object",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "pick up the chocolate pudding and place it in the basket",
+ "episode_index": 400,
+ "episode_idx_in_task": 0,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000400.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/episode_000",
+ "episode_length": 280,
+ "first_contact_step": 62,
+ "first_gripper_change_step": 68,
+ "step": 80,
+ "timestamp_sec": 4.0,
+ "bddl_file": "benchmark_failure/scenes/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/episode_000/step_0080.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/episode_000",
+ "sim_state_file": "benchmark_failure/scenes/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/episode_000/step_0080_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  40
+ ],
+ "level": "L3",
+ "level_reason": "机械臂未能抓取巧克力布丁，反而抓取了其他物体（红色瓶子）并使其掉落，导致目标物体位置可能改变且需要重新定位，必须先恢复物体状态才能继续任务",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 80,
+ "vlm_model": "Qwen3VL-27B"
+}

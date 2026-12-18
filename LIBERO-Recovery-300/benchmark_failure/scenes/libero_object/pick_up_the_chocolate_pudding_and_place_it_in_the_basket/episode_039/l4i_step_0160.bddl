@@ -1,0 +1,169 @@
+(define (problem libero_floor_manipulation)
+  (:domain robosuite)
+  (:language pick the chocolate pudding and place it in the basket)
+    (:regions
+      (chocolate_pudding_1_init_region
+          (:target floor)
+          (:ranges (
+              (-0.17466351551063675 0.13238644529010368 -0.15466351551063673 0.1523864452901037)
+            )
+          )
+          (:yaw_rotation (
+              (-3.1012445995501543 -3.1012445995501543)
+            )
+          )
+      )
+      (basket_1_init_region
+          (:target floor)
+          (:ranges (
+              (-0.023344761787486505 0.24575547322748514 -0.003344761787486503 0.26575547322748516)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963275106143 1.5707963275106143)
+            )
+          )
+      )
+      (orange_juice_1_init_region
+          (:target floor)
+          (:ranges (
+              (0.0032684074823216367 -0.08121198165243186 0.02326840748232164 -0.061211981652431864)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963264195692 1.5707963264195692)
+            )
+          )
+      )
+      (bbq_sauce_1_init_region
+          (:target floor)
+          (:ranges (
+              (-0.16463528999627636 0.05212004065240681 -0.14463528999627634 0.0721200406524068)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963267948968 1.5707963267948968)
+            )
+          )
+      )
+      (ketchup_1_init_region
+          (:target floor)
+          (:ranges (
+              (0.0900029300127792 -0.209997585361044 0.1100029300127792 -0.18999758536104397)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963018006224 1.5707963018006224)
+            )
+          )
+      )
+      (salad_dressing_1_init_region
+          (:target floor)
+          (:ranges (
+              (0.14000070616496105 0.020008702586393257 0.16000070616496107 0.040008702586393254)
+            )
+          )
+          (:yaw_rotation (
+              (1.5707963481245093 1.5707963481245093)
+            )
+          )
+      )
+      (alphabet_soup_1_init_region
+          (:target floor)
+          (:ranges (
+              (-0.20909425574484627 -0.08978121735108743 -0.18909425574484626 -0.06978121735108744)
+            )
+          )
+          (:yaw_rotation (
+              (3.1415889587576755 3.1415889587576755)
+            )
+          )
+      )
+      (bin_region
+          (:target floor)
+          (:ranges (
+              (-0.01 0.25 0.01 0.27)
+            )
+          )
+      )
+      (target_object_region
+          (:target floor)
+          (:ranges (
+              (-0.145 -0.265 -0.095 -0.215)
+            )
+          )
+      )
+      (other_object_region_0
+          (:target floor)
+          (:ranges (
+              (0.025 -0.125 0.07500000000000001 -0.07500000000000001)
+            )
+          )
+      )
+      (other_object_region_1
+          (:target floor)
+          (:ranges (
+              (-0.175 0.034999999999999996 -0.125 0.08499999999999999)
+            )
+          )
+      )
+      (other_object_region_2
+          (:target floor)
+          (:ranges (
+              (0.07500000000000001 -0.225 0.125 -0.17500000000000002)
+            )
+          )
+      )
+      (other_object_region_3
+          (:target floor)
+          (:ranges (
+              (0.125 0.0049999999999999975 0.175 0.055)
+            )
+          )
+      )
+      (other_object_region_4
+          (:target floor)
+          (:ranges (
+              (-0.225 -0.10500000000000001 -0.17500000000000002 -0.055)
+            )
+          )
+      )
+      (contain_region
+          (:target basket_1)
+      )
+    )
+
+  (:fixtures
+    floor - floor
+  )
+
+  (:objects
+    chocolate_pudding_1 - chocolate_pudding
+    basket_1 - basket
+    orange_juice_1 - orange_juice
+    bbq_sauce_1 - bbq_sauce
+    ketchup_1 - ketchup
+    salad_dressing_1 - salad_dressing
+    alphabet_soup_1 - alphabet_soup
+  )
+
+  (:obj_of_interest
+    chocolate_pudding_1
+    basket_1
+  )
+
+  (:init
+    (On chocolate_pudding_1 floor_chocolate_pudding_1_init_region)
+    (On basket_1 floor_basket_1_init_region)
+    (On orange_juice_1 floor_orange_juice_1_init_region)
+    (On bbq_sauce_1 floor_bbq_sauce_1_init_region)
+    (On ketchup_1 floor_ketchup_1_init_region)
+    (On salad_dressing_1 floor_salad_dressing_1_init_region)
+    (On alphabet_soup_1 floor_alphabet_soup_1_init_region)
+  )
+
+  (:goal
+    (And (in chocolate_pudding_1 basket_1_contain_region))
+  )
+
+)

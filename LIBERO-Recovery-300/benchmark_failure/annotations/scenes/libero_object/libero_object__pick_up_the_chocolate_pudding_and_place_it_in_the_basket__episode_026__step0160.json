@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_object__pick_up_the_chocolate_pudding_and_place_it_in_the_basket__episode_026__step0160",
+ "source": "libero_object",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "pick up the chocolate pudding and place it in the basket",
+ "episode_index": 426,
+ "episode_idx_in_task": 26,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000426.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/episode_026",
+ "episode_length": 280,
+ "first_contact_step": 71,
+ "first_gripper_change_step": 69,
+ "step": 160,
+ "timestamp_sec": 8.0,
+ "bddl_file": "benchmark_failure/scenes/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/episode_026/step_0160.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/episode_026",
+ "sim_state_file": "benchmark_failure/scenes/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket/episode_026/step_0160_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  48
+ ],
+ "level": "L1",
+ "level_reason": "机械臂已成功抓取巧克力布丁并移动到篮子上方，仅需释放物体即可完成任务，重新执行释放动作即可恢复",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 160,
+ "vlm_model": "Qwen3VL-27B"
+}

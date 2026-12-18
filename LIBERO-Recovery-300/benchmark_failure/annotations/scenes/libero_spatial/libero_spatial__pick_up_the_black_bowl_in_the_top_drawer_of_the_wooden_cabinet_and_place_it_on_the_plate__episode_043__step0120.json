@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_spatial__pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate__episode_043__step0120",
+ "source": "libero_spatial",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+ "episode_index": 243,
+ "episode_idx_in_task": 43,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_spatial/libero_goal/raw/episode_000243.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate/episode_043",
+ "episode_length": 220,
+ "first_contact_step": 64,
+ "first_gripper_change_step": 67,
+ "step": 120,
+ "timestamp_sec": 6.0,
+ "bddl_file": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate/episode_043/step_0120.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate/episode_043",
+ "sim_state_file": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate/episode_043/step_0120_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  8,
+  32
+ ],
+ "level": "L3",
+ "level_reason": "黑色碗已从抽屉中掉落至桌面，原始目标物体位置发生显著改变，必须先恢复碗的位置才能继续任务",
+ "level_confidence": 0.95,
+ "frame_index_in_npz": 120,
+ "vlm_model": "Qwen3VL-27B"
+}

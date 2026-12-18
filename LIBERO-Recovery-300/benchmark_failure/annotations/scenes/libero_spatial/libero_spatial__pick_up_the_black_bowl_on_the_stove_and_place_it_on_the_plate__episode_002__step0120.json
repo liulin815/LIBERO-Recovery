@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_spatial__pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate__episode_002__step0120",
+ "source": "libero_spatial",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "pick up the black bowl on the stove and place it on the plate",
+ "episode_index": 352,
+ "episode_idx_in_task": 2,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_spatial/libero_goal/raw/episode_000352.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate/episode_002",
+ "episode_length": 220,
+ "first_contact_step": 49,
+ "first_gripper_change_step": 46,
+ "step": 120,
+ "timestamp_sec": 6.0,
+ "bddl_file": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate/episode_002/step_0120.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate/episode_002",
+ "sim_state_file": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate/episode_002/step_0120_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  40,
+  48
+ ],
+ "level": "L2",
+ "level_reason": "机械臂抓取的黑色碗位置偏移，未准确放置在目标盘子上，需调整放置位置而非简单重试",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 120,
+ "vlm_model": "Qwen3VL-27B"
+}

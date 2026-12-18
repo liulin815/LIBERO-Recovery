@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_object__pick_up_the_salad_dressing_and_place_it_in_the_basket__episode_049__step0080",
+ "source": "libero_object",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "pick up the salad dressing and place it in the basket",
+ "episode_index": 149,
+ "episode_idx_in_task": 49,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_object/libero_goal/raw/episode_000149.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/episode_049",
+ "episode_length": 280,
+ "first_contact_step": 58,
+ "first_gripper_change_step": 54,
+ "step": 80,
+ "timestamp_sec": 4.0,
+ "bddl_file": "benchmark_failure/scenes/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/episode_049/step_0080.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/episode_049",
+ "sim_state_file": "benchmark_failure/scenes/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/episode_049/step_0080_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  16
+ ],
+ "level": "L1",
+ "level_reason": "机械臂未成功将沙拉酱放入篮子，但沙拉酱仍在原位，只需重试抓取动作即可",
+ "level_confidence": 0.9,
+ "frame_index_in_npz": 80,
+ "vlm_model": "Qwen3VL-27B"
+}

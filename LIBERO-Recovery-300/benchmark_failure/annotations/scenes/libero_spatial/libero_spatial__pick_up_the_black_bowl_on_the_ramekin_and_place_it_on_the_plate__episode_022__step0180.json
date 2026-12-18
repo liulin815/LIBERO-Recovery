@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_spatial__pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate__episode_022__step0180",
+ "source": "libero_spatial",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "pick up the black bowl on the ramekin and place it on the plate",
+ "episode_index": 272,
+ "episode_idx_in_task": 22,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_spatial/libero_goal/raw/episode_000272.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate/episode_022",
+ "episode_length": 220,
+ "first_contact_step": 51,
+ "first_gripper_change_step": 39,
+ "step": 180,
+ "timestamp_sec": 9.0,
+ "bddl_file": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate/episode_022/step_0180.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate/episode_022",
+ "sim_state_file": "benchmark_failure/scenes/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate/episode_022/step_0180_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  8
+ ],
+ "level": "L3",
+ "level_reason": "黑色碗已从ramekin上掉落并移出工作区，物体状态被显著改变，必须先恢复物体位置才能继续任务",
+ "level_confidence": 0.95,
+ "frame_index_in_npz": 180,
+ "vlm_model": "Qwen3VL-27B"
+}

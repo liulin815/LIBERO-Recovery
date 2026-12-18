@@ -1,0 +1,28 @@
+{
+ "scene_id": "libero_90__KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet__episode_20261009_173231_2600_032__step0220",
+ "source": "libero_90",
+ "model": "Qwen3-VL-PI-V2-LIBERO-4in1",
+ "task": "put the wine bottle in the bottom drawer of the cabinet",
+ "episode_index": 182,
+ "episode_idx_in_task": 32,
+ "run_id": "20261009_173231_2600",
+ "npz_path": "LIBERO/eval_result/actionhead_rerun/Qwen3-VL-PI-V2-LIBERO-4in1/libero_90/libero_goal/raw/episode_20261009_173231_2600_000182.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet/episode_20261009_173231_2600_032",
+ "episode_length": 400,
+ "first_contact_step": 18,
+ "first_gripper_change_step": 55,
+ "step": 220,
+ "timestamp_sec": 11.0,
+ "bddl_file": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet/episode_20261009_173231_2600_032/step_0220.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet/episode_20261009_173231_2600_032",
+ "sim_state_file": "benchmark_failure/scenes/libero_90/KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet/episode_20261009_173231_2600_032/step_0220_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  0
+ ],
+ "level": "L3",
+ "level_reason": "机械臂未将酒瓶放入抽屉，酒瓶已掉落至桌面，需先恢复酒瓶位置",
+ "level_confidence": 0.95,
+ "frame_index_in_npz": 220,
+ "vlm_model": "Qwen3VL-27B"
+}

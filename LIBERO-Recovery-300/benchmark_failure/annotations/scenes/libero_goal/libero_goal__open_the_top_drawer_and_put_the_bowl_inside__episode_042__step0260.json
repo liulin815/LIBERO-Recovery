@@ -1,0 +1,29 @@
+{
+ "scene_id": "libero_goal__open_the_top_drawer_and_put_the_bowl_inside__episode_042__step0260",
+ "source": "libero_goal",
+ "model": "Qwen3-VL-PI-LIBERO-4in1",
+ "task": "open the top drawer and put the bowl inside",
+ "episode_index": 192,
+ "episode_idx_in_task": 42,
+ "run_id": null,
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_goal/libero_goal/raw/episode_000192.npz",
+ "scene_dir": "benchmark_failure/scenes/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_042",
+ "episode_length": 300,
+ "first_contact_step": 47,
+ "first_gripper_change_step": 84,
+ "step": 260,
+ "timestamp_sec": 13.0,
+ "bddl_file": "benchmark_failure/scenes/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_042/step_0260.bddl",
+ "original_scene_dir": "benchmark_failure/scenes/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_042",
+ "sim_state_file": "benchmark_failure/scenes/libero_goal/open_the_top_drawer_and_put_the_bowl_inside/episode_042/step_0260_sim_state.npy",
+ "stage": "post-fail",
+ "fail_steps": [
+  40,
+  168
+ ],
+ "level": "L2",
+ "level_reason": "机械臂未正确抓取碗，导致碗位置偏移且未放入抽屉，需调整动作参数重新尝试",
+ "level_confidence": 0.85,
+ "frame_index_in_npz": 260,
+ "vlm_model": "Qwen3VL-27B"
+}

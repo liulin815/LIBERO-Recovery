@@ -1,0 +1,13 @@
+{
+ "ep_key": "libero_spatial__pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate__episode_046",
+ "task": "pick up the black bowl next to the plate and place it on the plate",
+ "source": "libero_spatial",
+ "npz_path": "LIBERO/eval_result/actionhead/Qwen3-VL-PI-LIBERO-4in1/libero_spatial/libero_goal/raw/episode_000446.npz",
+ "episode_length": 220,
+ "stride": 8,
+ "fail_steps": [
+  40,
+  48
+ ],
+ "raw": "```json\n{\n  \"fail_steps\": [\n    40,\n    48\n  ]\n}\n```"
+}
